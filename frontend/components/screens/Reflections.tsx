@@ -1,5 +1,6 @@
 'use client';
 // components/screens/Reflections.tsx — journal (wired to the real backend)
+import { API_URL } from '../../lib/api';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Icon } from '../ui/Icon';
 import { Button } from '../ui/primitives';
@@ -139,7 +140,7 @@ function buildDailyJournal(days: MoodDay[], reflections: WrittenReflectionEntry[
   });
 }
 
-function MoodJournal({ reflections }: { reflections: Entry[] }) {
+function MoodJournal({ reflections, userId }: { reflections: Entry[]; userId: string }) {
   const [view, setView] = useState<MoodJournalView>('week');
   const [weekAnchor, setWeekAnchor] = useState(() => new Date());
   const [monthAnchor, setMonthAnchor] = useState(() => new Date());
@@ -147,8 +148,8 @@ function MoodJournal({ reflections }: { reflections: Entry[] }) {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
 
   const refresh = useCallback(() => {
-    setDays(view === 'week' ? getMoodEntriesForWeek(weekAnchor) : getMoodEntriesForMonth(monthAnchor));
-  }, [monthAnchor, view, weekAnchor]);
+    setDays(view === 'week' ? getMoodEntriesForWeek(userId, weekAnchor) : getMoodEntriesForMonth(userId, monthAnchor));
+  }, [monthAnchor, userId, view, weekAnchor]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate mood journal from localStorage after mount/period changes
   useEffect(() => { refresh(); }, [refresh]);
@@ -402,7 +403,7 @@ export function ReflectionsScreen() {
 
   const fetchReflections = useCallback(() => {
     if (!userId) { setEntries([]); return; }
-    fetch(`http://localhost:8000/api/reflections/${userId}`)
+    fetch(`${API_URL}/api/reflections/${userId}`, { credentials: 'include' })
       .then(r => r.json())
       .then(data => {
         const written: Entry[] = (data.reflections || []).map((e: { id: string; title: string; body: string; mood?: string; timestamp: number }) => ({
@@ -443,7 +444,8 @@ export function ReflectionsScreen() {
     if (!title.trim() && !body.trim()) return;
     // Never POST an empty title — fall back to the start of the body, then a default.
     const finalTitle = title.trim() || body.trim().slice(0, 30) || 'A quiet moment';
-    const res = await fetch(`http://localhost:8000/api/reflections/${userId}`, {
+    const res = await fetch(`${API_URL}/api/reflections/${userId}`, {
+      credentials: 'include',
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ title: finalTitle, body, mood: selectedMood })
@@ -506,7 +508,7 @@ export function ReflectionsScreen() {
         </div>
       )}
 
-      <MoodJournal reflections={entries} />
+      <MoodJournal reflections={entries} userId={userId} />
     </ScreenScroll>
   );
 }

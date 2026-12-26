@@ -1,0 +1,4 @@
+# Preserve frozen study release bytes and recognize their CRLF lines.
+research/bme11/results/* -text whitespace=cr-at-eol
+research/bme11/methods/*.py -text whitespace=cr-at-eol
+research/bme11/methods/*.txt -text whitespace=cr-at-eol

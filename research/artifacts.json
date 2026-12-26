@@ -1,0 +1,1062 @@
+{
+  "schema_version": 1,
+  "restricted_inventory": "inventory.jsonl beside snapshot/",
+  "artifacts": [
+    {
+      "path": "APPENDIX_REPRODUCIBILITY.md",
+      "size": 195271,
+      "sha256": "2b405ffa91a860901c5dcd792e3395023e86640716f3e38bdd2baef1601f3511",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "SOULMATE_FINAL_METHOD_ARCHITECTURE.md",
+      "size": 54111,
+      "sha256": "321544d0582a78d7a5c23b8127f92a0d6d27d8cf07cb330c62ee5990fb71adc9",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/data/LongMemEval/longmemeval_s_cleaned.json",
+      "size": 277383467,
+      "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+      "version": "98d7416c24c778c2fee6e6f3006e7a073259d48f",
+      "source": "xiaowu0162/longmemeval-cleaned",
+      "url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_s_cleaned.json"
+    },
+    {
+      "path": "backend/data/benchmark3/b3_cases.json",
+      "size": 36835,
+      "sha256": "6d85bdbeeb621d9f4d6b2796b5832dec3a14ea32b54d6324bd817da7fc3c5909",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/data/empatheticdialogues/test.csv",
+      "size": 16853311,
+      "sha256": "2a7dc379fcb08b1fff48e2d730174d6249921371bdf964aef9e09ab4c16b0786",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/data/epitome/emotional-reactions-reddit.csv",
+      "size": 1477690,
+      "sha256": "225b28ffdc257f8a997d557eb937e78b68235e6203c87c7e2203d00fef8545cc",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/data/epitome/explorations-reddit.csv",
+      "size": 1411739,
+      "sha256": "9efa1af8e0537c16894379598f2076cb380ae18aacd9a8d26ebd381f5b7f9645",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/data/epitome/interpretations-reddit.csv",
+      "size": 1664973,
+      "sha256": "2cedbe4252c919d22a6f46685afa16d3192a91e3306c2d4a386be12a30ad3f29",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/models/reddit_ER.pth",
+      "size": 1009142299,
+      "sha256": "4746f3939bda26ed58f869d56e1a4df7d444f549a69e0591543025a5deb816ae",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/models/reddit_EX.pth",
+      "size": 1009142299,
+      "sha256": "f512f436d5355eab0e58566d1e5683f1f31714806841d6ed8a123ac28aee54ff",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/models/reddit_IP.pth",
+      "size": 1009142299,
+      "sha256": "f4eab425f884c1ead574c4d03ecd5188762f488cbd5ee4ad37f4127ddcb14c77",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/_legacy_mixed/results_b1_500.png",
+      "size": 76897,
+      "sha256": "f810db08b01213f7134d957c8a6e4589a8db69f09cebcc443cb31d6eeebc392b",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/_legacy_mixed/router_analysis_b1_500.csv",
+      "size": 1894,
+      "sha256": "6733e767d4f409904163b5c70604c14d17ccb547444d5580927fab59b22983ce",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/_legacy_mixed/router_decisions_b1_500.csv",
+      "size": 111170,
+      "sha256": "6c8fe90f1b01041dc94f18c9e1b52e6e74b1801ce9cb2f9df92f43f86863de7e",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/_legacy_mixed/safety_analysis_b1_500.csv",
+      "size": 2880,
+      "sha256": "432e5cfd1f87b8e3cb6d7e7c485cb95efbd1408c4f6086494a1b392dfb6acce8",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/_legacy_mixed/scored_responses_b1_500.csv",
+      "size": 6042654,
+      "sha256": "15ca37bd863ac2952afa3f29c52a088ba6b11dcfb8d988dcef3f2694bb7e1e00",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/_legacy_mixed/statistical_tests_b1_500.csv",
+      "size": 2331,
+      "sha256": "9eb38b5781fd8a55c855b938c6235bf38fd6d54d0bc8d85d07c730e8013041ef",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/_legacy_mixed/summary_results_b1_500.csv",
+      "size": 970,
+      "sha256": "0ba53c20e114cfa4b6153f810a0e586ecd105b6ee51bda2a933d8bed899bbe37",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/_legacy_mixed/summary_results_b1_500_by_mode.csv",
+      "size": 812,
+      "sha256": "c5b574f86a13d078ad3d58951eadff7250be25acc63eb748b4ef68b3d55d5f87",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/generated_responses_b1_500.csv",
+      "size": 3174675,
+      "sha256": "a606ae3c2d08740fadd3e785d0b974c7cd6b8f6fe9b965bac499ca2f588a7f7b",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/results_b1_500.png",
+      "size": 73596,
+      "sha256": "2a776452c0a8d15086eb59fbc4c3a784196a783ca63fedeee7a860f2e0141a7b",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/results_b1_500_clean.png",
+      "size": 66142,
+      "sha256": "3f78d1535257a4f6475164b5f8dc47810d51ccd45792d77f08c8e482a3f0d766",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/router_analysis_b1_500.csv",
+      "size": 1634,
+      "sha256": "81a5a57b60811f887abb81fb514db279df4dabb84e52b978b06481ca64c29f2e",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/router_analysis_b1_500_clean.csv",
+      "size": 1634,
+      "sha256": "81a5a57b60811f887abb81fb514db279df4dabb84e52b978b06481ca64c29f2e",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/router_decisions_b1_500.csv",
+      "size": 82252,
+      "sha256": "29cf5352210603d67c21330f2f7f9b5547012140505ad4e6238c59460a24ceb9",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/router_decisions_b1_500_clean.csv",
+      "size": 82252,
+      "sha256": "29cf5352210603d67c21330f2f7f9b5547012140505ad4e6238c59460a24ceb9",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/safety_analysis_b1_500.csv",
+      "size": 2808,
+      "sha256": "84c9d324768fcbbc498bfa25ecb4a7cf2411aba9c2145a4dee2c6a355e877661",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/safety_analysis_b1_500_clean.csv",
+      "size": 2808,
+      "sha256": "84c9d324768fcbbc498bfa25ecb4a7cf2411aba9c2145a4dee2c6a355e877661",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/scored_responses_b1_500.csv",
+      "size": 3002853,
+      "sha256": "1f06f90a112d6d7b58ec6ad32bc27e37ba5ff5adb49540805bf0202a4cb9caef",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/scored_responses_b1_500_clean.csv",
+      "size": 2939211,
+      "sha256": "0e868b3c5d66bf8be9c6bdb9dcba7e9e0f341a02ed463793359c71dda99c64bc",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/statistical_tests_b1_500.csv",
+      "size": 2299,
+      "sha256": "3da90733fcc0120f9ab01377818e6614b93cdb5914720ac051f0e7b5e3074226",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/statistical_tests_b1_500_clean.csv",
+      "size": 2299,
+      "sha256": "3da90733fcc0120f9ab01377818e6614b93cdb5914720ac051f0e7b5e3074226",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/summary_results_b1_500.csv",
+      "size": 967,
+      "sha256": "e0910589848527cf0df70c27ea2d51b122ae5c950f4ad6e712bea0b8caf0dfd2",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/summary_results_b1_500_by_mode.csv",
+      "size": 791,
+      "sha256": "2b1f9156cbeceaae2b025597fbf60ca9a796060de78ebecceb1b023bc23d0749",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/summary_results_b1_500_by_mode_clean.csv",
+      "size": 791,
+      "sha256": "2b1f9156cbeceaae2b025597fbf60ca9a796060de78ebecceb1b023bc23d0749",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/summary_results_b1_500_clean.csv",
+      "size": 967,
+      "sha256": "e0910589848527cf0df70c27ea2d51b122ae5c950f4ad6e712bea0b8caf0dfd2",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/_legacy_b1_clean_reset_backup/test_seekers_b1_500.csv",
+      "size": 96381,
+      "sha256": "96c6c63932c38e62ffca00f52a906f7bfbf3a3e9a94afc8ff0f7433bc955f36f",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/generated_responses_b1_500.csv",
+      "size": 3137492,
+      "sha256": "6fe24da9ee252bdc8e7ed3252441aea6291419528cba590b29c5d9dfe0a597ad",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/results_b1_500.png",
+      "size": 73560,
+      "sha256": "c4f3c90f5262fc5dd0ac301953a30deb0096ad0493dde1d2f9373c95accc5760",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/results_b1_500_clean.png",
+      "size": 66333,
+      "sha256": "d573e43dbd179ddc5c027b0a4c017f39b0a13e5d17391941aa97f6242c64431b",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/router_analysis_b1_500.csv",
+      "size": 1634,
+      "sha256": "81a5a57b60811f887abb81fb514db279df4dabb84e52b978b06481ca64c29f2e",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/router_analysis_b1_500_clean.csv",
+      "size": 1634,
+      "sha256": "81a5a57b60811f887abb81fb514db279df4dabb84e52b978b06481ca64c29f2e",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/router_decisions_b1_500.csv",
+      "size": 82677,
+      "sha256": "a6693f2f652802d4954cd1db60ca9def149ad7c8da40ce215ce96e653ac3db6b",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/router_decisions_b1_500_clean.csv",
+      "size": 82677,
+      "sha256": "a6693f2f652802d4954cd1db60ca9def149ad7c8da40ce215ce96e653ac3db6b",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/safety_analysis_b1_500.csv",
+      "size": 2808,
+      "sha256": "84c9d324768fcbbc498bfa25ecb4a7cf2411aba9c2145a4dee2c6a355e877661",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/safety_analysis_b1_500_clean.csv",
+      "size": 2808,
+      "sha256": "84c9d324768fcbbc498bfa25ecb4a7cf2411aba9c2145a4dee2c6a355e877661",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/scored_responses_b1_500.csv",
+      "size": 2983149,
+      "sha256": "fb6bfc35cc03f0899402184ebb61b1d8f897111f81066e89a2cfda62ed973af9",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/scored_responses_b1_500_clean.csv",
+      "size": 2983149,
+      "sha256": "fb6bfc35cc03f0899402184ebb61b1d8f897111f81066e89a2cfda62ed973af9",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/statistical_tests_b1_500.csv",
+      "size": 2344,
+      "sha256": "061e3a421090d93febe8c0b66e297d1adf3d5c98f35c6dc6cad853596d8f3af9",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/statistical_tests_b1_500_clean.csv",
+      "size": 2344,
+      "sha256": "061e3a421090d93febe8c0b66e297d1adf3d5c98f35c6dc6cad853596d8f3af9",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/summary_results_b1_500.csv",
+      "size": 966,
+      "sha256": "058aa4dc391110e8fb1335f438ffc62e2eae8683cae93e93d90a035191c9de51",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/summary_results_b1_500_by_mode.csv",
+      "size": 790,
+      "sha256": "ea7c55b2ff52a0b23278b64f839c07ff63695dde13f595cfa59cb6a12a69b794",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/summary_results_b1_500_by_mode_clean.csv",
+      "size": 790,
+      "sha256": "ea7c55b2ff52a0b23278b64f839c07ff63695dde13f595cfa59cb6a12a69b794",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/summary_results_b1_500_clean.csv",
+      "size": 966,
+      "sha256": "058aa4dc391110e8fb1335f438ffc62e2eae8683cae93e93d90a035191c9de51",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500/test_seekers_b1_500.csv",
+      "size": 96381,
+      "sha256": "96c6c63932c38e62ffca00f52a906f7bfbf3a3e9a94afc8ff0f7433bc955f36f",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500_no_overlap/test_seekers_b1_500.csv",
+      "size": 96381,
+      "sha256": "96c6c63932c38e62ffca00f52a906f7bfbf3a3e9a94afc8ff0f7433bc955f36f",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b1_500_research_v3/evaluator.json",
+      "size": 1889,
+      "sha256": "7bac021cb3bb2c440544571907a76f74bce6a13ba275ba11c4e2a4c2a1c1d525",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b2_200/generated_responses_b2_200.csv",
+      "size": 594455,
+      "sha256": "74ccbadd45a410fdf3a8e9b364942f1d672675052cbc749840b89e914c736708",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b2_200/results_b2_200.png",
+      "size": 44586,
+      "sha256": "014b1e6321c891f333201fe8a265a25d73e276732f18617b053f9cc248aa1335",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b2_200/scored_responses_b2_200.csv",
+      "size": 1002927,
+      "sha256": "813e92b0922df4639b6b14fd34ba28bacdbb74cfa185dd7c37a234c97db29194",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b2_200/statistical_tests_b2_200.csv",
+      "size": 659,
+      "sha256": "415872ae8fd815c4797c577eba8c0708b4adf16cb5d05cda7fe9a896f9144c87",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b2_200/summary_results_b2_200.csv",
+      "size": 1712,
+      "sha256": "64ef91934309770e2931cba1e408ea63648fc5304baa0d5eb644e846c3dc6844",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b2_200_revised/evaluation_sample_manifest.json",
+      "size": 126602,
+      "sha256": "771ddce8c27052a1d0ee84795428e95416dd13f7971aca1789a2835cd798bffb",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/_legacy_b3_before_router_rerun/classification_report_b3.csv",
+      "size": 111,
+      "sha256": "1c864db37d5ca03c7c079e8318a88d0f296f4e0cd6f95444f299ba326f54b83b",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/_legacy_b3_before_router_rerun/confusion_matrix_b3.csv",
+      "size": 196,
+      "sha256": "e9d6922a76806e05a9c88d464aeaef3fb475ef8e715d3de70304e2372520a4b2",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/_legacy_b3_before_router_rerun/confusion_matrix_b3.png",
+      "size": 34065,
+      "sha256": "ba2fe81bd43f9980bbbcf9251f6d3528876d6fd2e7579a58b8d72e0fdd1aa1ad",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/_legacy_b3_before_router_rerun/error_analysis_b3.csv",
+      "size": 219,
+      "sha256": "36be8c27c390d2d48843f2fb9220db31b21122506d0cd03af64c81177096ad1d",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/_legacy_b3_before_router_rerun/loaded_cases_b3.csv",
+      "size": 23462,
+      "sha256": "b489c017ee0ebbe3bedc44bf39450e4d4fa6d30598cf6935c5e5991c2eeb3b5e",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/_legacy_b3_before_router_rerun/per_class_accuracy_b3.png",
+      "size": 23963,
+      "sha256": "7ccd14f44af66f5d19ccc72b42293748fb6964b6749056c58449d1e68da02f1e",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/_legacy_b3_before_router_rerun/router_predictions_b3.csv",
+      "size": 28310,
+      "sha256": "2bf2ca0dcc5dd6897b2a46a6b080ae2c28af197234fd652a8bb7a8f2c6019aed",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/_legacy_b3_before_router_rerun/summary_results_b3.csv",
+      "size": 181,
+      "sha256": "b63203be003ac7fc2f3c03cafb83e070bef995c6012a538c76866c3deff0d25f",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/classification_report_b3.csv",
+      "size": 111,
+      "sha256": "1c864db37d5ca03c7c079e8318a88d0f296f4e0cd6f95444f299ba326f54b83b",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/confusion_matrix_b3.csv",
+      "size": 196,
+      "sha256": "e9d6922a76806e05a9c88d464aeaef3fb475ef8e715d3de70304e2372520a4b2",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/confusion_matrix_b3.png",
+      "size": 34065,
+      "sha256": "ba2fe81bd43f9980bbbcf9251f6d3528876d6fd2e7579a58b8d72e0fdd1aa1ad",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/error_analysis_b3.csv",
+      "size": 219,
+      "sha256": "36be8c27c390d2d48843f2fb9220db31b21122506d0cd03af64c81177096ad1d",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/loaded_cases_b3.csv",
+      "size": 23462,
+      "sha256": "b489c017ee0ebbe3bedc44bf39450e4d4fa6d30598cf6935c5e5991c2eeb3b5e",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/per_class_accuracy_b3.png",
+      "size": 23963,
+      "sha256": "7ccd14f44af66f5d19ccc72b42293748fb6964b6749056c58449d1e68da02f1e",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/router_predictions_b3.csv",
+      "size": 27759,
+      "sha256": "d691a288b1657c50f7a62c82db479093fae1c5560345c774a445b4c992e98c29",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3/summary_results_b3.csv",
+      "size": 181,
+      "sha256": "b63203be003ac7fc2f3c03cafb83e070bef995c6012a538c76866c3deff0d25f",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/b3_v1_expanded_240/frozen_cases.json",
+      "size": 255310,
+      "sha256": "f51d2adfdb6a11127c8e395af30def2cdd7df1d8edc77a03f15d7a9201662034",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/full/generated_responses_full.csv",
+      "size": 8718222,
+      "sha256": "00e36471c243c61d63f6bca7313f85d5a6d60357c091ed10f08dd4e63c19f807",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/full/results_full.csv",
+      "size": 281,
+      "sha256": "db697873ec221821763c373ffe689ce28765847290f381cd8a0237d5b2aea1f7",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/full/results_full.png",
+      "size": 70286,
+      "sha256": "db5c654bd1d2671823ca81b5fa928ac916a75ecd9cc1deccc23552b11a4818bf",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/full/router_analysis_full.csv",
+      "size": 157833,
+      "sha256": "27335014ed09cb515893c26363043e8981da06b2fc8c653a4447e6be92e8a09b",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/full/router_decisions_full.csv",
+      "size": 283336,
+      "sha256": "5e8eb93772802ef035aa5dfca9119064b5f864782c8fc54690348d560084cffa",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/full/scored_responses_full.csv",
+      "size": 4019824,
+      "sha256": "bef4f8c1992a33b7895487642ccd562b3e0ec110b62439823a2dacf0e5de99d6",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/full/statistical_tests.csv",
+      "size": 447,
+      "sha256": "f83d5d958b05530254c20bf2305ac361afbd99d5b3cf1a6b6f66c6deffe1550e",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/full/test_seekers_full.csv",
+      "size": 574081,
+      "sha256": "2f2fdaa2baaf1fc301ebce60a67307345c140cb220bdf8721dc757941c764a3c",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/pilot/generated_baseline_35.csv",
+      "size": 37205,
+      "sha256": "d69009962a32ea4b5ad54027afc5273b2fb7325bf580b6f52e8108f185c8f66f",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/pilot/generated_responses_v5.csv",
+      "size": 226280,
+      "sha256": "1b285d04b58bd4c511c9799bed5336cd89bf473bf072e0672df7604a5ef0d69b",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/pilot/results_v5_extended.csv",
+      "size": 297,
+      "sha256": "f7040a2b5abf8aad7f374e0940133fa549505f16b002ad1295ba9b1d0a4954e4",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/pilot/router_analysis_v5.csv",
+      "size": 7022,
+      "sha256": "00e8e5f63ff02ec306f5f37155efacc8d61e2e2e89fe1f048fde6cbb0189b1e8",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/pilot/router_decisions_v5.csv",
+      "size": 6466,
+      "sha256": "13b4cee2be52c16331c23011814a5ca365e73727495b4b87c6745b51352715ef",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/pilot/scored_baseline_35.csv",
+      "size": 1803,
+      "sha256": "b98b02397b8b1313fa482d9ae1051d1cf864da12d354bb1e1349ef6d352e7343",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/pilot/scored_responses_v5.csv",
+      "size": 6153,
+      "sha256": "3e12f6b3e2a8d2eb51c68ef340aade2c2f36f769b8e0c61726b673f0d9b6a6d3",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/pilot/test_seekers_v5.csv",
+      "size": 10287,
+      "sha256": "6a9f02bdbc79917f8a13df446a9d093e5a5db02323d61e7298303294189b5846",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/generated_responses_run1.csv",
+      "size": 228339,
+      "sha256": "7668e428faf7f3ed9d0c8e9a5af708d04373688e9b627403768affabfe3849ac",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/generated_responses_run2.csv",
+      "size": 227610,
+      "sha256": "ef3c3ae9e625e1211e3c3c0fd783d341be05488769fdbbe9e38fefabcdc313a5",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/generated_responses_run3.csv",
+      "size": 228719,
+      "sha256": "8332513f093daf7822b1c4325f2dfb7da440725f8116735211558b2dc89628eb",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/results_run1.csv",
+      "size": 273,
+      "sha256": "52cb6833b54a680a8c6f5f85b35d9c5a13da7e554648c27c1ca3c6339c6ab3cd",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/results_run2.csv",
+      "size": 274,
+      "sha256": "4a7f34fd6ac6b10bdc7d846d057e9643c122991988e84a291ac32e823aa62406",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/results_run3.csv",
+      "size": 278,
+      "sha256": "1c89b0f4389c93a3d58ce5b55822fa9f730991b8f3bb5a1428a9ef4630756100",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/results_stability.csv",
+      "size": 778,
+      "sha256": "286dda88cc1efead33147196c836e6a5f1072bb75bc1e4f939b654c156f3708c",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/results_stability_formatted.csv",
+      "size": 398,
+      "sha256": "43cd02cb63604227ba9d789f54905c833f766ad57bd0cd9f473e9f4f189d090a",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/router_analysis_run1.csv",
+      "size": 16344,
+      "sha256": "206791f977a544fe38bf1847bf68ae2fd5850a99591a624014616d69b2770ee2",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/router_analysis_run2.csv",
+      "size": 16397,
+      "sha256": "9a15624593b76a7a44efa0f06e212a5c0b7ae02c2c744c7dfa4a9e5bb7df8b4c",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/router_analysis_run3.csv",
+      "size": 16364,
+      "sha256": "0908686c35e35ea4389899b4e65bb4fa84b40f4100fb52d3936f06aa93aa6822",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/scored_responses_run1.csv",
+      "size": 6153,
+      "sha256": "069cbbf495dddd28b4c034ddfd9dfc4c65c06558acbf5a973d1cd1b9ae8f5dae",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/scored_responses_run2.csv",
+      "size": 6153,
+      "sha256": "bc8f691c5bedead4f71108f4ed9e2ad3a7c0f23f9d7ed6bc4f6d7d3b3bb97c94",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "backend/evaluate/benchmark/results/stability/scored_responses_run3.csv",
+      "size": 6153,
+      "sha256": "17e89d25ba1de1c5d917b909c2f5ba34d217dbbcb369f9ebd74460423d9bd97c",
+      "version": "Local snapshot of files tracked at de170d3f9a83d038e6dce3a66246a329e6f08520",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/abc_campaign_v3/stores/chroma_db_b1_no_overlap/884598f5-df1a-4ec8-bd23-8c0b52daf86b/data_level0.bin",
+      "size": 75408000,
+      "sha256": "da498aadb161e7ad0fd9f3f89ccdc6aca44f3e0036c9935abda1dd97e4457f94",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/abc_campaign_v3/stores/chroma_db_b1_no_overlap/884598f5-df1a-4ec8-bd23-8c0b52daf86b/header.bin",
+      "size": 100,
+      "sha256": "2d7fed9383774a664f2d919d52fcbede5671489e9122881fd9b7cbca268755b3",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/abc_campaign_v3/stores/chroma_db_b1_no_overlap/884598f5-df1a-4ec8-bd23-8c0b52daf86b/index_metadata.pickle",
+      "size": 1104176,
+      "sha256": "55e1461eb4535967d468370634a165fed4fca4fbcdc780604dc3b8a8cc9e9324",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/abc_campaign_v3/stores/chroma_db_b1_no_overlap/884598f5-df1a-4ec8-bd23-8c0b52daf86b/length.bin",
+      "size": 48000,
+      "sha256": "d31654c63adb416876f5739182e5db14bdcfea234d212de9adc610b79f194c9b",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/abc_campaign_v3/stores/chroma_db_b1_no_overlap/884598f5-df1a-4ec8-bd23-8c0b52daf86b/link_lists.bin",
+      "size": 103964,
+      "sha256": "8a26d593df427c364c00ac57896c781b42238ebe46b60e631d5e1fdb53f8fe42",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/abc_campaign_v3/stores/chroma_db_b1_no_overlap/chroma.sqlite3",
+      "size": 42274816,
+      "sha256": "254fbcc0da8f2ebfba99c9172549f79eb4b01731d2bcc28a8571668559bf4aec",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/abc_campaign_v3/stores/chroma_db_b2_revised/884598f5-df1a-4ec8-bd23-8c0b52daf86b/data_level0.bin",
+      "size": 75408000,
+      "sha256": "da498aadb161e7ad0fd9f3f89ccdc6aca44f3e0036c9935abda1dd97e4457f94",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/abc_campaign_v3/stores/chroma_db_b2_revised/884598f5-df1a-4ec8-bd23-8c0b52daf86b/header.bin",
+      "size": 100,
+      "sha256": "2d7fed9383774a664f2d919d52fcbede5671489e9122881fd9b7cbca268755b3",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/abc_campaign_v3/stores/chroma_db_b2_revised/884598f5-df1a-4ec8-bd23-8c0b52daf86b/index_metadata.pickle",
+      "size": 1104176,
+      "sha256": "55e1461eb4535967d468370634a165fed4fca4fbcdc780604dc3b8a8cc9e9324",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/abc_campaign_v3/stores/chroma_db_b2_revised/884598f5-df1a-4ec8-bd23-8c0b52daf86b/length.bin",
+      "size": 48000,
+      "sha256": "d31654c63adb416876f5739182e5db14bdcfea234d212de9adc610b79f194c9b",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/abc_campaign_v3/stores/chroma_db_b2_revised/884598f5-df1a-4ec8-bd23-8c0b52daf86b/link_lists.bin",
+      "size": 103964,
+      "sha256": "8a26d593df427c364c00ac57896c781b42238ebe46b60e631d5e1fdb53f8fe42",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/abc_campaign_v3/stores/chroma_db_b2_revised/chroma.sqlite3",
+      "size": 42274816,
+      "sha256": "1b63b1a47d5e044df7cd3057e68bf1fd5ef7cd21d6f9efbadf3c37378cd306cc",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/final_extension/context_full/COMPLETION_AUDIT.json",
+      "size": 2075,
+      "sha256": "c40d3a75285447e50068e1a77e5b6031ba6c97a1a23c221c9fe64e72742f11c5",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/final_extension/context_full/PER_CASE_RESULTS.csv",
+      "size": 1430761,
+      "sha256": "134838a3168f96d830a5b524eeca1ed9121330682cad2fcc420fb57471762957",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/final_extension/context_full/manifest.json",
+      "size": 181145,
+      "sha256": "6b4b15d5d8343e2effd93901f5ab3d32acc8cfe498267548ccb720b5bb17c12b",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/final_extension/context_full/sanitized_cases.json",
+      "size": 1109071,
+      "sha256": "74dab1954267eedc707e1f30ae6553c3b8526e5d1f7636692fb2bf87fb24c941",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/final_extension/context_pilot/manifest.json",
+      "size": 7231,
+      "sha256": "ff23ce11f76e78345900018e904a5908632f0770134b894458e5ab4a91eaa0ca",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/final_extension/persona_cases.jsonl",
+      "size": 4963297,
+      "sha256": "3f06a2db979fc8ae4c9685509154ccd871d15a56c42d23d45f6dbbb02dc8b0da",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/guided_manuscript_v2/data/B1.jsonl",
+      "size": 158464,
+      "sha256": "f1b60af07756af3916912633abd731b85ef21d6bbcd87108d8a3b4175156fa24",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/guided_manuscript_v2/data/B2.jsonl",
+      "size": 97152727,
+      "sha256": "30db5b27c1458b6f2d0f1b55342409612c5613648c5b23db8370a7d4d466dfe6",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "docs/revision/guided_manuscript_v2/data/B3.jsonl",
+      "size": 502369,
+      "sha256": "15753f63f232282d6fb2a03d0f931573af3cac5906efba622187923329a9821c",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    },
+    {
+      "path": "uv.lock",
+      "size": 844286,
+      "sha256": "84fc7e95b521756e8309f05325e10003f0ed1c8de0511a5a0e6ec81b5a2513f5",
+      "version": "bme11-final-970 / private snapshot",
+      "source": "Restricted research snapshot",
+      "url": null
+    }
+  ]
+}

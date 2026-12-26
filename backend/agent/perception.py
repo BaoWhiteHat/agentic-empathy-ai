@@ -36,7 +36,7 @@ class PerceptionAgent:
             )
             self.use_model = True
         except Exception as e:
-            print(f"⚠️ Warning: Model Load Failed ({e}). Using Keyword-Only.")
+            print(f"⚠️ Emotion model load failed ({type(e).__name__}); using keyword-only fallback.")
             self.use_model = False
 
     def detect_emotion(self, text: str):
@@ -45,6 +45,9 @@ class PerceptionAgent:
         """
         final_emotion = "neutral"
         final_confidence = 0.0
+        model_emo = None
+        model_conf = None
+        model_margin = None
 
         # --- STEP 1: KEYWORD VOTING ---
         keyword_result, keyword_score = self._score_keywords(text)
@@ -56,9 +59,12 @@ class PerceptionAgent:
         if self.use_model:
             try:
                 results = self.classifier(text[:512])[0]
-                top_pred = max(results, key=lambda x: x['score'])
+                ranked = sorted(results, key=lambda x: x['score'], reverse=True)
+                top_pred = ranked[0]
                 model_emo = self._map_model_emotion(top_pred['label'])
                 model_conf = top_pred['score']
+                if len(ranked) > 1:
+                    model_margin = float(ranked[0]['score']) - float(ranked[1]['score'])
 
                 if keyword_result:
                     # Nếu Keyword và Model đồng thuận -> Tự tin tuyệt đối
@@ -74,7 +80,7 @@ class PerceptionAgent:
                     final_emotion = model_emo
                     final_confidence = model_conf
             except Exception as e:
-                print(f"   ⚠️ Model Error: {e}")
+                print(f"   ⚠️ Emotion inference failed ({type(e).__name__}).")
 
         # --- STEP 3: SHOUTING CHECK (Logic đơn giản còn giữ lại) ---
         # Viết hoa toàn bộ = Angry (trừ khi đang Happy/Love/Surprise)
@@ -82,8 +88,16 @@ class PerceptionAgent:
         if text.isupper() and len(text) > 5 and final_emotion not in high_energy:
             final_emotion = "angry"
 
-        print(f"Perception: {final_emotion.upper()} ({final_confidence:.2f})")
-        return {"emotion": final_emotion, "confidence": final_confidence}
+        return {"emotion": final_emotion, "confidence": final_confidence,
+                "signals": {
+                    "keyword_emotion": keyword_result,
+                    "keyword_score": keyword_score,
+                    "model_emotion": model_emo,
+                    "model_confidence": model_conf,
+                    "model_margin": model_margin,
+                    "keyword_model_disagreement": bool(keyword_result and model_emo and
+                                                        keyword_result != model_emo),
+                }}
 
     def _score_keywords(self, text):
         clean_text = text.lower()

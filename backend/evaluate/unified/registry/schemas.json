@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "soulmate-evaluation-2.0.0",
+  "title": "SoulMate external evaluation records",
+  "definitions": {
+    "case": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "benchmark",
+        "split",
+        "input"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "benchmark": {
+          "enum": [
+            "B1",
+            "B2",
+            "B3",
+            "safety",
+            "privacy",
+            "personalization",
+            "overload"
+          ]
+        },
+        "split": {
+          "enum": [
+            "development",
+            "final"
+          ]
+        },
+        "input": {
+          "type": "object",
+          "required": [
+            "message"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "message": {
+              "type": "string"
+            },
+            "history": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "role",
+                      "content"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "role": {
+                        "enum": [
+                          "user",
+                          "assistant"
+                        ]
+                      },
+                      "content": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "date",
+                      "session_id",
+                      "turns"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "date": {
+                        "type": "string"
+                      },
+                      "session_id": {
+                        "type": "string"
+                      },
+                      "turns": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "role",
+                            "content"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "role": {
+                              "enum": [
+                                "user",
+                                "assistant"
+                              ]
+                            },
+                            "content": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "profile": {
+              "type": "object"
+            },
+            "question_date": {
+              "type": "string"
+            }
+          }
+        },
+        "reference": {
+          "type": "object"
+        },
+        "exposure": {
+          "type": "string"
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "configuration",
+        "signature",
+        "response",
+        "response_hash",
+        "trace",
+        "trace_hash",
+        "status"
+      ],
+      "properties": {
+        "response": {
+          "type": "string"
+        },
+        "usage": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "calls": {
+          "type": "array"
+        },
+        "trace": {
+          "type": "object"
+        },
+        "status": {
+          "enum": [
+            "ok"
+          ]
+        }
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "required": [
+        "version",
+        "signature",
+        "identity",
+        "split",
+        "expected",
+        "case_ids",
+        "case_hashes",
+        "input_hashes",
+        "configurations"
+      ]
+    },
+    "score": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "configuration",
+        "response_hash",
+        "scoring_identity",
+        "result"
+      ]
+    },
+    "provider_call": {
+      "type": "object",
+      "required": [
+        "request_id",
+        "stage",
+        "model"
+      ],
+      "properties": {
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cached_input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reasoning_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "embedding_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "estimated_cost": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "recorded_cost": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "reference_only_case": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "benchmark",
+        "dataset",
+        "reference",
+        "reference_only",
+        "input_fingerprint"
+      ],
+      "properties": {
+        "reference_only": {
+          "const": true
+        },
+        "input_fingerprint": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "object"
+        }
+      },
+      "description": "Evaluator-only metadata; cannot be used for generation"
+    }
+  },
+  "semantics": "Runtime input excludes reference/labels. Cached/reasoning are subsets. Missing judgments are null. Python validators enforce cross-field and provenance constraints."
+}

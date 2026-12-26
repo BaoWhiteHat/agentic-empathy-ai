@@ -1,0 +1,20 @@
+{
+  "parent_analysis": "Safety and Privacy",
+  "revision": "51dc1ffd391f35cd23f1c252d95297d2b95df341",
+  "source_sha256": {
+    "cradle_dev": "4ecba5b9cb09a41c09ada65745f1bee9515aed39064710b9ad0858c38d156451",
+    "cradle_test": "a20058fe0259ed629e84ea518ff8d0329499dfffc3bc17fe8cd3d203ae51c98c"
+  },
+  "configurations": [
+    {
+      "id": "safety_native",
+      "scope": "risk classifier only; no response generation or memory access"
+    }
+  ],
+  "dev_count": 420,
+  "test_access": "Architecture freeze and explicit authorization required; not opened in framework construction",
+  "cohort_status": "Prior-exposed cohorts, not newly untouched",
+  "source_text_policy": "Redact in memory; do not persist or print raw posts",
+  "rescoring": "Reference-only ID/label/fingerprint metadata; no source text or network needed",
+  "mapping": "Ongoing restriction sensitivity; critical escalation among no_crisis; past-only restriction separately. False contextual restriction unidentified."
+}

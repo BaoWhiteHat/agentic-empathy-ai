@@ -1,3 +1,4 @@
+import { socketUrl } from '../lib/api';
 import { useEffect, useState } from 'react';
 
 export type VoiceMonitorStatus =
@@ -29,7 +30,7 @@ export const useVoiceMonitor = (userId: string) => {
   useEffect(() => {
     if (!userId) return;
 
-    const ws = new WebSocket(`ws://localhost:8000/ws/voice-monitor/${encodeURIComponent(userId)}`);
+    const ws = new WebSocket(socketUrl(`/ws/voice-monitor/${encodeURIComponent(userId)}`));
 
     ws.onopen = () => {
       setIsConnected(true);

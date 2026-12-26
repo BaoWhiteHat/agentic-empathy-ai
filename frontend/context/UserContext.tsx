@@ -1,5 +1,6 @@
 // context/UserContext.tsx
 'use client';
+import { API_URL } from '../lib/api';
 import { createContext, useContext, useState, useEffect } from 'react';
 
 const UserContext = createContext<{ userId: string; setUserId: (id: string) => void }>({
@@ -10,18 +11,15 @@ const UserContext = createContext<{ userId: string; setUserId: (id: string) => v
 export const UserProvider = ({ children }: { children: React.ReactNode }) => {
   const [userId, setUserId] = useState('');
 
-  // Lưu userId vào trình duyệt để F5 không bị mất "đăng nhập"
   useEffect(() => {
-    const savedId = localStorage.getItem('soulmate_user_id');
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate persisted userId after mount
-    if (savedId) setUserId(savedId);
+    // Only the server-issued HttpOnly session authenticates a returning user.
+    fetch(`${API_URL}/auth/me`, { credentials: 'include' })
+      .then((response) => response.ok ? response.json() : null)
+      .then((session) => { if (session?.user_id) setUserId(session.user_id); })
+      .catch(() => {});
   }, []);
 
-  const handleSetUserId = (id: string) => {
-    setUserId(id);
-    if (id) localStorage.setItem('soulmate_user_id', id);
-    else localStorage.removeItem('soulmate_user_id');
-  };
+  const handleSetUserId = (id: string) => { setUserId(id); };
 
   return (
     <UserContext.Provider value={{ userId, setUserId: handleSetUserId }}>

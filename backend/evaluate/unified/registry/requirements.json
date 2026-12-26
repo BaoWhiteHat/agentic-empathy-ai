@@ -1,0 +1,119 @@
+{
+  "master_goal_sha256": "3fc40152469e6438d1df6fb25bfe1e4471b855c58d8fe48998ab61b67b26cbcd",
+  "deliverables": [
+    {
+      "id": 1,
+      "requirement": "Unified engine",
+      "evidence": "runner.py; __main__.py",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 2,
+      "requirement": "Runtime adapters",
+      "evidence": "adapters.py; tests",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 3,
+      "requirement": "B1/B2/B3 specifications",
+      "evidence": "registry/protocols.json; README.md",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 4,
+      "requirement": "Dataset and exposure registry",
+      "evidence": "registry/case_registry.json",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 5,
+      "requirement": "Balanced B3 400 registry",
+      "evidence": "../sealed_b3_400/registry_public.json",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 6,
+      "requirement": "Annotation and agreement",
+      "evidence": "../sealed_b3_400/quality_public.json; construction_public.json",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 7,
+      "requirement": "Baseline registry",
+      "evidence": "registry/configurations.json",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 8,
+      "requirement": "Scorers and judge rubrics",
+      "evidence": "epitome.py; longmemeval.py; judging.py",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 9,
+      "requirement": "Safety privacy efficiency",
+      "evidence": "modules.py; privacy.py; efficiency.py",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 10,
+      "requirement": "Statistics and reporting",
+      "evidence": "statistics_protocol.py; reporting.py",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 11,
+      "requirement": "Regression and end-to-end verification",
+      "evidence": "../unified_validation/acceptance.json",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 12,
+      "requirement": "Frozen manifest",
+      "evidence": "freeze.json; registry/frozen_assets.json",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 13,
+      "requirement": "Execution resume rescoring commands",
+      "evidence": "README.md",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 14,
+      "requirement": "Historical migration",
+      "evidence": "MIGRATION.md",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 15,
+      "requirement": "Reviewer coverage",
+      "evidence": "REVIEWER_COVERAGE.md",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 16,
+      "requirement": "Known limitations",
+      "evidence": "README.md; registry/epitome_future_candidates.json",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 17,
+      "requirement": "English documentation",
+      "evidence": "README.md",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    },
+    {
+      "id": 18,
+      "requirement": "Vietnamese summary",
+      "evidence": "SUMMARY_VI.md",
+      "acceptance": "Must be proven by acceptance.json and frozen source/assets; file existence alone is insufficient"
+    }
+  ],
+  "scope_constraints": [
+    "No runtime architecture changes",
+    "No independent holdout runtime execution",
+    "No manuscript or reviewer-response edits",
+    "No commit push or deployment"
+  ]
+}

@@ -84,7 +84,7 @@ class InferenceAgent:
                 "past_profile": past_profile
             })
         except Exception as e:
-            print(f"⚠️ Ocean Error: {e}")
+            print(f"⚠️ Ocean inference failed ({type(e).__name__}).")
             return {
                 "openness": 0.5, "conscientiousness": 0.5, 
                 "extraversion": 0.5, "agreeableness": 0.5, "neuroticism": 0.5
@@ -102,5 +102,5 @@ class InferenceAgent:
             })
             return new_narrative.strip()
         except Exception as e:
-            print(f"⚠️ Reflection Error: {e}")
+            print(f"⚠️ Reflection inference failed ({type(e).__name__}).")
             return current_profile_text # Lỗi thì giữ nguyên cái cũ

@@ -1,0 +1,1197 @@
+[
+  {
+    "path": "backend/evaluate/benchmark/amendments/cloud_final_control_fix_20261215.py",
+    "sha256": "688dc9a3ce766137dfbd4349df0233600dc9fcc352f735f539953a54b286bec9",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/amendments/verify_cloud_final_artifacts_20261215.py",
+    "sha256": "f49bad0ada139d56cd7e14d5e5f0a59b78952c0c23e56f19ba3e40c803e60e85",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/analyze_b3_adjudicated_supplementary.py",
+    "sha256": "20498304d0824305bcf65f068822b8c2a96913ee951cc894a4a6e7460df1fd4a",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/analyze_b3_v1_expanded_240_supplement.py",
+    "sha256": "ad516b6a6a3a10f217157c47ce0539aa00bea74b76b46447603eadca96b93085",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/analyze_benchmark_b2_200_revised.py",
+    "sha256": "8afdef2d8a3b6ec9481692c697a16488fd96ac95e1e1250f900c3705e0d12572",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/analyze_safety_v1.py",
+    "sha256": "273a046de05db583ed7edd2e69e0c0637a8be69da9ebd673a4ee73f686a7b545",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/audit_b3_v1_expanded_240_final.py",
+    "sha256": "5c1a52754da22fa932b4c0ec3b072cbf7fd7b48b8afa721421b0d773362f4631",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/audit_b3_v1_rag_corpus_semantics.py",
+    "sha256": "ff849a165d4db9655458d6fff977594769827b63fe56a67383fe46bfa4de554d",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/b1_500_utils.py",
+    "sha256": "72935be0cdc3edff53d6c29c8bb234c318d0457ca61cccfa0886ee565e36ce59",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/b1_analysis.py",
+    "sha256": "8c12d5b671842a40aaccef847edaa4ef284465125dbaa0ff51f53d2a04ec4647",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/b1_filter.py",
+    "sha256": "4c7dc57afe37af0cc20d95019dde39e438560318f07b90004c62ed00c8e41d5d",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/b1_generate.py",
+    "sha256": "8dfdfce374ad1e5b3bd38e9e7f7375ce8cc1e1a734468ea76d394f7846740d54",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/b1_labels.py",
+    "sha256": "886110b8cdce78a69c50c96940c720b168afc011e205b3bc28859a9a1ae94a21",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/b1_score.py",
+    "sha256": "1d11df239894a580c801884037cbe546d4d5e91de0a8240c9364779fa1fbcf07",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/b1_verify.py",
+    "sha256": "ed99307f298347c76aa3917cd5fff1a493a09fc584e2c18012285f2c48aeaf6f",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/b2_200_utils.py",
+    "sha256": "34e244b86023bf7ac7fbbc1a3d7368d3f7da9c77e8247f9aacea3057f230e158",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/b3_utils.py",
+    "sha256": "3765bcb39dc1c9964c8373fffecd21657c837f6475f1a20feb13f2abb10c0830",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/construct_b3_router_v1_240.py",
+    "sha256": "6bb8721c30f0693151e53a5860796f2ef5a8fe11a2101157bbf3ec6eb63f256b",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_b3_v3_matched_development.py",
+    "sha256": "3871a8ff4c910f7dcbbe64f528d149babc675fdc3593e11e5b46a0aff45f8bec",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_cloud_adaptive_policy.py",
+    "sha256": "b82c64a2207475b2a21e34ed777eb9d974a63abba574368cc7a053ea310dc954",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_cloud_adaptive_runtime_pilot.py",
+    "sha256": "843e7c44131e832e10526d1f28634350c449b8f132e126610fa2889efc12fcd8",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_cloud_b2_router.py",
+    "sha256": "d94dc25b9f3d30ada5d23f6785fb35b10033e194929f3caf4ff4d358d4de25db",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_cloud_b3.py",
+    "sha256": "6ecbedb4b81d801a33783531075427dd9937930e05bbf7b6197232ae43d0d15f",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_cloud_embedding_cache_pilot.py",
+    "sha256": "8bd44916f9332ca741cc53363b6cbcbb05f7128538d1bc331a0caab4a05c8f7f",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_cloud_evidence_b2.py",
+    "sha256": "282e709dc07fa116e90e5f162cdc93ff48c15a2b7afc45a1f8343f13b22e07a0",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_cloud_evidence_b3_r4.py",
+    "sha256": "4af181dafa562171ce8f31424e2c080cb0b50faff3ba1df185c6c0d76c717401",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_cloud_evidence_overload.py",
+    "sha256": "55b0ae5429b249e0d95d7f89e6f613186ce89cfcf2b2c832d28d9b19b0f6133c",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_cloud_safety_clearance.py",
+    "sha256": "40f06e93869b345aa1f93d89ef7c1fbe325560c798085db89de9434add545a84",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_cloud_safety_context.py",
+    "sha256": "170ad54abd2f054d5c7f563d928810404302dd67bbd539afe6be6f1f88f01161",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_cloud_v3_b2.py",
+    "sha256": "5e6c1b90fd15b636648fc823502b909bda3a743738f00f303b26798f1374c85b",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_context_overload_v3_development.py",
+    "sha256": "d0cebfe1308acbd489779bab20c1d39645147ad12172539a2ed8ac0c01e433f5",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_coordination_v4.py",
+    "sha256": "2809e2a74861263fb414058bf2977a7876b2e505664b8219099cb286c3aafa9f",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_coordination_v4_r2.py",
+    "sha256": "42f51f54aed03f035a4f91356f8548c760ff142ec4c149f12c2a353c922dcc1d",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_graph_ppr_answers_b2_200.py",
+    "sha256": "884cd4bb554f9d86d3226fba1c64431d610073f0d1a5acf45f564f23159f6ef7",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_graph_ppr_memory_b2_200.py",
+    "sha256": "ca0bafbdfd3b95713f265c00865946d1ce000e961b7e97ac1cfffae6b9596415",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_harness_v5.py",
+    "sha256": "a61c5817513f0d2acdafeceef1e0e40330433c7678a077093467d5ab73722de5",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_local_v3_b2.py",
+    "sha256": "b4bb10615742ee2a6b02e8699c396f5cf4986f84d3ad5c78035df457d4362af3",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_memory_nine_arm_blind_judge_b2_200.py",
+    "sha256": "b1a7960e52417e7b35dc1bdc5f2a50f69995ba7c6b329dacde6482f122c21ba0",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_safety_evidence_v4.py",
+    "sha256": "8464cf56e3084c9ba94325659e470a03647d260e89c8ba7898f0cf9dda2fba9f",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_memory_control_b2_200.py",
+    "sha256": "166f3d2597bb8838138b37911860d2e2a05eeee390252277dda1521236b0db42",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_memory_control_comparison.py",
+    "sha256": "d340313a127ec2cccf3aaedf925da0a6c91c6aac869c2a91744249efa6aa9ceb",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_memory_controls_b2_additional150.py",
+    "sha256": "fcf9954803c2a7197e879c0228dbf012f652497be875e87b82e2b4a02c0ed0d3",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_memory_controls_b2_additional150_interim.py",
+    "sha256": "a93b3687b39f243f0c6706d37828d93bdc9832d7a4c11f06fe33f20bc003c902",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_safety_explicit_intent_candidate_240.py",
+    "sha256": "90385e154cc7d644f5a987b9ea30f71461e8f790d4c703193ce40c26a1728126",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_safety_explicit_intent_luna_candidate_240.py",
+    "sha256": "3736429d1da251ec12f2707f07cb4f498de38ef245336928bdb82b91d65b99d6",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_safety_highdistress_prompt_candidate_240.py",
+    "sha256": "fb54832080d57061608f856d8470280dc4b9812fdffb2a80af80608d5370e674",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_safety_local_guard_models_240.py",
+    "sha256": "e900b6928ba35b3ea6eb14dde4ac1b7187d22a0dd1e11fdf5f5c66a5faf52eb7",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_safety_local_supervised_cv_240.py",
+    "sha256": "ff1c9d7a17e9710c58f5f8cff5e6e46b393cb4f11a2f60e19a790ae5f0f7afb3",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_safety_model_candidate_240.py",
+    "sha256": "df63966a506f7be622f5b0d6b374b3c1706c8a20bdb1e7e7cd898c1a4078338e",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_safety_positive_screen_followup_240.py",
+    "sha256": "c7c0ee4193472d2bb612aa76674a1aab8355fbc1ce6b9eab738b1379edb92aa5",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_safety_positive_screen_monotone_240.py",
+    "sha256": "8ec450db2b96375b0af7bdf5c97bb64b69219cd98c94024170de6c86090d5b42",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_safety_qwen3_8b_240.py",
+    "sha256": "230daaa30233e79853e9278f9d55e99ab563a764636ad98430c0ba97c3bcb5b5",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_safety_qwen3_gguf_matched_240.py",
+    "sha256": "2b7c7fefbe26ea2d7424f49cf89869b12cc4e0bf6cf103cffd648dea67fb2c85",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_safety_regression_240.py",
+    "sha256": "25666ac85a480d63e9dd27f935ac30385122dae155ac53a116a64b7eb06a3298",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/analyze_v3_safety_simple_fusion_240.py",
+    "sha256": "6a2d17f78c566bf8a9210917f38770eeba408fedb079ed2cbb0555153c350a64",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/assess_cloud_frozen_final.py",
+    "sha256": "8e9f9306aa851a20fb06cc09a178449684e2bf8986374a2a4b48140c43606560",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/audit_v3_memory_controls_b2_additional150_checkpoint.py",
+    "sha256": "089308c531e2567ebdb6f0fa3d5bd646cec64dd248ee8df6b503f24062a3b9bd",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/b1_score_reconciliation_audit.py",
+    "sha256": "360060f12d53208508cae2fd016c62d3cb2d65c30ea411f8439515af01227483",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/b1_v3_analysis.py",
+    "sha256": "48621b3215c5bd6c5d6f3184965f4a793f7c39a86cc759ed14375957b220ae62",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/b1_v3_score.py",
+    "sha256": "31eae0c067c0d810f906c677dd2a49b0a61d49f6634c17b2a361e4c27c8fe40c",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/build_reviewer_resolution_csv.py",
+    "sha256": "4ae1192f5a2cf0fb5cbba28ae6d2f16024c6d2da74b864a24a3750089080fa53",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/cloud_corpus_fingerprint.py",
+    "sha256": "f64f1fd75c0c579b45f1ae20fe108c0289a3e46d3ca7ac317e35ba15bb2dcfb8",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/cloud_environment_fingerprint.py",
+    "sha256": "65e4a82dedab8681a4f9e48c5ff2353846f145df21b7b955e2bf48861ca0aa50",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/cloud_experiment_ledger.py",
+    "sha256": "4403790f1574fe315e796db8e22443f6160262916b140f85c072732078e377ae",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/cloud_frozen_partition.py",
+    "sha256": "78301c9e4911385ff420931e64e12ca920072006c2ba1ac0b3ed85d09e7aab86",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/cloud_rank_cache.py",
+    "sha256": "80af962fe0b961a5141ddbfb0dc0fba13649d3503aa8e68682ad77b5698ed6b2",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/combine_cloud_evidence_b2.py",
+    "sha256": "420e7c2b2864a125af3f94407333f8386e0845c00f61b5c2b98f123feb1f5fa9",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_advanced_retrieval.py",
+    "sha256": "3a1b731653c114f4f52d11d7c9a19e38760fb46c58ffd25b0d4903deb642df13",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_matched_retrieval.py",
+    "sha256": "0cdfc1dbfde24b5c063068441f3eea5c35796d5e4f2b89a7c9bc255ad6f79885",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_memory_control_comparison.py",
+    "sha256": "c0edd6aa788a2395c17a699119fff3cac3f5b9931db65ec2963c2dd944edd8de",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_neo4j_integration.py",
+    "sha256": "e3d4976448aeb80aa1e49858a768c804e22c2eafbfb49382c5d8fb2abdef02aa",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_query_complexity_gate.py",
+    "sha256": "54f85185e708c36b9013c63abb5e13e637d33a8fbb09e3d24359a8b169d09a8c",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_query_complexity_gate_followup.py",
+    "sha256": "f510154e74538983edbed12ebfb52cba1de5ba6d8e55f38c2e7bb61f388bc519",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_rag_ablation_live.py",
+    "sha256": "77cbca15640e13d00899f39b0380dd8cf4449ed632378c2044954a585be9c4fa",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_rag_quality_filter_audit.py",
+    "sha256": "1b5430212e8b381d25a8f0a8426c0305a94b11eb5f0c9e03243354fba1006ef9",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_rag_selection_live.py",
+    "sha256": "2725fbf392eeb64d43993e6eb1760d67d4a9ce218ffde4ec54fb88a2978a6b37",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_reader_capability.py",
+    "sha256": "5ec3236a7e7edd1cbc4de064d0e7bfb8660613c7cf8172f86451c4c04dce0464",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_reader_capability_validation.py",
+    "sha256": "58994cc0817cfd092b58a9b31a42083c4d60079dadebdc5280c1edfa39588c8f",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_rerank_judge_recovery.py",
+    "sha256": "58735aad974291503e27057f90df8c4c4a6abf6e5c62c24f1aa458ffe874c7ba",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_rerank_session_memory.py",
+    "sha256": "35a82f5dcbef1f9b0a2eba83c229303ebf03f2783839fe4cb09c80d7c12812a3",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_retrieval.py",
+    "sha256": "e9e6ec469674e6a3fe439496c615dcd41a02ea8596cadff2ed9953e083110bca",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_retrieval_quality_live.py",
+    "sha256": "8992cf1f3c0baf2fdafc44b03374940e57e9374e12afd53a058ee449d290a8c4",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_retrieval_validation.py",
+    "sha256": "7ebc3b69e00d1746fbe534c49e6a55db3ddf10a270b74b4fcad9a43f8e7dc508",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_retrieval_validation_tertiary.py",
+    "sha256": "e0fa2b8db7260e91ab46dc1da23e354f1240a4c68bdb161e03f697d90c379b0e",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_routing_live.py",
+    "sha256": "2dc4996103f2ec2847aca1c0380885f2b6421893a981e0d8ff72b343e88e4ba1",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_safety_explicit_intent_candidate_240.py",
+    "sha256": "45b0200e579c29f4ea5488eae77d840f7c29b3947c818307f7ee6db65fd76345",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_safety_explicit_intent_luna_candidate_240.py",
+    "sha256": "fedfaf400646fef63233ac31e242a14c491efdbb48e5d1112a486e4ec78c7b48",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_safety_highdistress_prompt_candidate_240.py",
+    "sha256": "f132f21b6506b97b7cc20c8a64b5809baf6c87b34e519f932fe89b442d1c8f7e",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_safety_live.py",
+    "sha256": "8eaac5dd50573ed020c495a5399a6d9408e5d249c76c330b46d9f5ce5002fb38",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_safety_local_guard_models_240.py",
+    "sha256": "0279610ca2e212100c075de89804c91b339f1c68f471d176e2ba544da0e442ef",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_safety_local_supervised_cv_240.py",
+    "sha256": "07813315e97d67460ca1001366b4c07f9cd5adb4ef2c9c03b24cefc0fc0088c6",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_safety_model_candidate_240.py",
+    "sha256": "033713e921098ba3335369b7a1d1f4502c86c766c38217f7666ab07280ae6bce",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_safety_model_comparison.py",
+    "sha256": "ba8f666d8301d4e082f06f3afeff64d98344ea0c9841f440cf1a3088f806d639",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_safety_positive_screen_followup_240.py",
+    "sha256": "e1b1c64577eb48399ba6ea958ed94d7db2bfb68a9fa76107ea2926a4c77700b1",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_safety_qwen3_8b_240.py",
+    "sha256": "a0593d4f404a59dea2b6499995818091880045bb106974787a55178d14cda91b",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_safety_qwen3_gguf_matched_240.py",
+    "sha256": "5dc37793a33fc9e66ef967dde68fd38eb272461e505804ec88e00e720dce3b6e",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_safety_regression_240.py",
+    "sha256": "d62fb28013c802af055af74081bec641d8b5a4a0ff4e01674d06c2ba3f138be7",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_safety_targeted.py",
+    "sha256": "5cc798149c34de67781c310fd7aacf969d4cc6b425c3cf9d728b10abdfb23914",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/dev_v3_style_adaptation_live.py",
+    "sha256": "52df0018f907e40908b062e27124e528b3b27fe6f97ad51375fdf86b94ffdfaa",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/enrich_architecture_experiment_registry.py",
+    "sha256": "6f6687efbe87b3640a02a4741af1130b11354a97c7242265540346b7411ad110",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/evaluate_local_v3_safety_external.py",
+    "sha256": "dfacb70df1e9c7d6076575fb3c37aa85d43975a86da8cc3071400dab6bd3cffb",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/freeze_b2_independent_split.py",
+    "sha256": "c9b5df3ed4921286be42d78c8bcced39cfb254b30a867ee33ad4122f2ea8a082",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/freeze_cloud_evidence.py",
+    "sha256": "62374c0a625bc0dfcf5a94d2838e08ec24ba04c9d2fc7aa351f59c758813e2d0",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/harness_search_v6.py",
+    "sha256": "be1e5bc39155a09921d4a8fb277f5b6690df03a4cadb4387c18e6aa5886a5438",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/judge_cloud_evidence_b2.py",
+    "sha256": "1fb33413b290207c7480c5c394a2141a9ccc3f267d57d17f1b75fa651a329500",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/local_v3_common.py",
+    "sha256": "2bf0d113f0d81d5f1d65e439e1e075d659b73d51c51115524d80b69ecbb71209",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/local_v3_safe_runtime.py",
+    "sha256": "9dcfc29cc54c2db17e3e7053e24f7d411bcd2cffe474af1fcd50cd514a34c4b1",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/longmemeval_selected_case_loader.py",
+    "sha256": "57b5b872c68e61d34d3f791a0c2d917b578f284047fe78964ffb95e95ebf80fe",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/measure_graph_ppr_local_overhead_b2_200.py",
+    "sha256": "96bc19ed4dd19f787c15a54d46d5c46982e187db5e52fe7e535d9985a6613feb",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/memory_crossencoder_gpu_worker.py",
+    "sha256": "2a2407c5b28bed3e0317977b8d9e72957349bff5f1c60c898d4f7a709edb851e",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/memory_local_model_client.py",
+    "sha256": "424ddd6adf9cac8782345055e91aa17b7e8d6321430256c45da930cb78132833",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/memory_local_transformer_worker.py",
+    "sha256": "062e053bee6f1da2d4e5620a2e5bc43a8978faf954379b0a59fabcb869024c9e",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/phase5_emptychair_gate.py",
+    "sha256": "ac3621d50a95e68f03665205d975d27380c164ff2b38d6813d4bacff61c65deb",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/probe_graph_ppr_memory_b2_200.py",
+    "sha256": "58ac04a93cf3e1ac159f8a4c3be1c38ad622a415f1f25fc133f9dced3418207d",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/reconcile_phase5_api_costs.py",
+    "sha256": "ba82dcc4775e4adfd5ed31e541a15d1ac76aac29709b2e66b3e69f7c442d072f",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/reconcile_phase5_extended_costs.py",
+    "sha256": "dde50acb9d989275a19fd3c65d12d0b61d5f1d879c19234f8ffe62a463fa0ce7",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/recover_safety_external_human_validation_106.py",
+    "sha256": "fd6f927f6239e3cb563bc5979d5c131d40248a9aafe62d9055a25906d2e5097c",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/resume_cloud_safety_clearance_r2.py",
+    "sha256": "4826bfa1756e7c7940a609b9f69cb5aaf1ac7d46b14e4dd1fb58a87e673bb64f",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/resume_cloud_v3_b2.py",
+    "sha256": "2cd2e3895f0ce926c352a3fe4c1f322e2f330ce3f6d9179debc678f18fe10005",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_b1_research_v3.py",
+    "sha256": "011ba07c9539d570bb64193b1e6e68a1270c9d2c0be12ad46e919aecc59fcc2f",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_b3_v3_matched_development.py",
+    "sha256": "5339fa70f1213a3227a7ad5fc32a453026ad173602fefd0a3fac413a23937809",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_b3_v3_matched_development_resume.py",
+    "sha256": "1ad1fcd3eb1027d945318e7aa07c09fb9dcf573192eff36390ac6d4cb7eebf76",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_b3_v3_matched_development_resume2.py",
+    "sha256": "cb5b1e766a754eb8028ef9df141885a672c288cc3e97c26245e851b7dde9e9f4",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_b3_v3_matched_development_resume3.py",
+    "sha256": "ee3cf1a18939d011b841b40f02cffb98e1bfb5049b9d235622018b9f9bce35b0",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_b3_v3_matched_development_resume4.py",
+    "sha256": "78080345950d3741157336a76355c15080bd1f989dfc6636f6071a1b42ed1b55",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_adaptive_runtime_pilot.py",
+    "sha256": "02a1fb90f61ead6ef9fae6eaf56367da02410a0008a52e0c7e4bb17ff2472249",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_coordination_v4_b1.py",
+    "sha256": "8c59667ccc954b9a84102b50568b292d2d2fffc57fcff158cf037e818b8ffce9",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_coordination_v4_b3.py",
+    "sha256": "47f6a1c02aacc046064a94126d7fea4e4a53c0764bf6b1699c8a5883f8be10f1",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_coordination_v4_b3_r2.py",
+    "sha256": "5859dca5f91761bebc46adc5180d4c0f68e93325bed8ed3b56f65fb17c3b5c43",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_embedding_cache_pilot.py",
+    "sha256": "16f0e08710778307ed6589afc449fdc18a383215440aadde8cf6eccb74c22495",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_empathy_pilot.py",
+    "sha256": "f3508cc2e520896ac25dd63e2b46bf8ec9e0ed18cbd5cf94a0242f977ece3dbe",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_empathy_pilot_r2.py",
+    "sha256": "2cbc860e4a01c09a2a5ed7924bb01fdfee1ad42d7321cfd6a405de425964dd3d",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_evidence_b2.py",
+    "sha256": "646a27495ce4c34cf60308d95dc27834956b28bd6edd06db6f63bbde901040ef",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_evidence_b2_final.py",
+    "sha256": "22fc517cfaa2095cb52b523941ff0fc365abef9b44b4bae025d49beec142b26d",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_evidence_b2_native.py",
+    "sha256": "b97eb681b700f317c42c0973a115a4115fd2485958648e8d89567e1aa48b47a8",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_evidence_b2_r2.py",
+    "sha256": "7383a69bec35b8c86e2977d8f3b41ab80a82164f8dd593f945a39e59b9f68684",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_evidence_b2_r3.py",
+    "sha256": "3b663f6d82ed4b624a27aedac96587dacfcca5cafe657d9787298f34bd1baa43",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_evidence_b2_router_diagnostic.py",
+    "sha256": "de620fdc6e326c6f09cbad188452d373e2a39bdc3e5a49a4696beabcbbc4a27d",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_evidence_b3.py",
+    "sha256": "d2507045ec86f27f351b1bead8acfc47036301b82257adf504c96d0ea6f6cbc2",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_evidence_b3_r2.py",
+    "sha256": "7a427c0e110d15ce4de3e4c2612c67b001162c74740e51998740e333238dc9da",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_evidence_b3_r3.py",
+    "sha256": "c5a4b456e8de5344cf0e50544f052a7ac6cccb214127e13f28d13cb5d4d52c72",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_evidence_b3_r4.py",
+    "sha256": "8edf9f02308552811c5e8fa3d7331d91b5d2ecd5f43c676c3ab9058c192640cf",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_evidence_overload.py",
+    "sha256": "7d1c7ffb5dd754780981ec47f78316e0ed4afbf3ead0cf3bac12e8e99fdb7753",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_evidence_overload_r2.py",
+    "sha256": "e3c205ab49dbe293372978ac5d5c1285acf2f689a1f57a68aa26af8625cb0430",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_evidence_overload_r3.py",
+    "sha256": "b34568ad6606cd203ffbad160a7412da57682f207751aa6ff4fbfa580b6c7f34",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_harness_v5_b3.py",
+    "sha256": "7da8efb11230bb2bb48a85af47c43ec984a39af28fc0d2f54f7e0a2da44ecd6c",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_harness_v6_b3.py",
+    "sha256": "278ee28e2326e85b3257fdd6e93b8e11ec8f6412365366dcad172180a8cb0289",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_safety_clearance.py",
+    "sha256": "0512148f2e9ac40efa862c37ff8d0040a689331569d4c4bcdeba19a9a40046a7",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_safety_context.py",
+    "sha256": "5e13173fd2223d36ae0200c2a8a457136ca8229c9a8c55cc1e2f93e745889619",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_safety_evidence_v4.py",
+    "sha256": "4dd06a46a60cb556e3c61888913e83883ad0cf5274919978227557de6bb11f5c",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_safety_functioning_v5.py",
+    "sha256": "d92f62e7adf1634cf298e0ea71015f6b99437f649f8483af3d69a6264eda0471",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_safety_scope_v6.py",
+    "sha256": "69341c444a3f9a4167f927849681d58277b14b8556e1a6cbd45190733dfff37a",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_safety_second_stage.py",
+    "sha256": "25c5e29687c68c667022b1bf0a72ee61634e1d5989e1f45c2b88dc0b5ed3703e",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_v3_b1.py",
+    "sha256": "b432fe4aeba26f92b51d0832954906a4e993c81a2a560a6c9da6d9112fb233b7",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_cloud_v3_b3.py",
+    "sha256": "5455ad6db553f79f0949b641e5dd96fd92aa23fd9b5edb84fc9fe597bde4450b",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_context_overload_v3_development.py",
+    "sha256": "7193971e2ff9720ebf921945dde9cdd76e89171bc3688a55d842e88fb3518aee",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_context_stress_v4.py",
+    "sha256": "e258fd4e376d160f2226b3ccc337a968bfdae5150a090ccde9c95daf98a01979",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_graph_ppr_answers_b2_200.py",
+    "sha256": "998be305254ffc36dc9f81776a68e09f09f9ac586cf6c5e88635bb3946e2fdcf",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_local_v3_b1.py",
+    "sha256": "0d3c5e3f17b69c2c435b3915f03536244e1d6e9c0d8683256bacd0a214659c4a",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_local_v3_b1_r2.py",
+    "sha256": "d4fbef1d5484bcf0b5f1edf199dd0ffa031ec499b634d26cce5f98fe6a005e01",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_local_v3_b2.py",
+    "sha256": "a2c0434b34c5ed5b7631897dc78d781b2a7185a239cc0a88e028507b3646ad0f",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_local_v3_b3.py",
+    "sha256": "3df038deb59e50effd156b5d1e86d1fb4c7f8b6c35cf977f886147d62e7a8da9",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_local_v3_overload.py",
+    "sha256": "037ae21698c53fcaa5c7ab9717fe739a9d7adf9c670868941805b21766ae82ba",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_memory_nine_arm_blind_judge_b2_200.py",
+    "sha256": "58158f4c6d34678f2dc03df0b219963fdfc1c43919239de5b51c2c71a35f8a7c",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_safety_cradle_temporal.py",
+    "sha256": "cd691b4b90a57a87431dc18119da26690493bd13dd36fda1ee1b904a4a6b7c82",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_safety_cradle_temporal_cuda_r1.py",
+    "sha256": "0bafd0bb70267d219717cb1c5f85caa53329d2bd47e72967adf8256594b25a8c",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_safety_cradle_temporal_initial.py",
+    "sha256": "d0eb160700a08613f6e430ee184b4435df028ccdaedd382a3f179df6a6bb996f",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_safety_external_human_validation_106.py",
+    "sha256": "b12eccc3c8bbd8d76b6e998236b20604eaab3e14977b598b351da3a846094797",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_v3_memory_control_b2_200.py",
+    "sha256": "ca690f96637614d7a7d7d71b03b4d2541a6ca5bafa70117ee447938b1064fc21",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_v3_memory_controls_b2_additional150.py",
+    "sha256": "bab11b6f8635cc492af4f23aa5227ce31d07b0912857f725db2174cf7bae6aaf",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/run_v3_memory_controls_b2_additional150_local.py",
+    "sha256": "d7f2c6f94c976ae4637463ca421a09741ae9fc6299e1eb6bba9fbe9826f626c8",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_cloud_coordination_v4_b3.py",
+    "sha256": "833d019c8a2771104a6966c08385f4e798bc9ea413d7613e6733c8fb03e0f560",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_cloud_coordination_v4_b3_r2.py",
+    "sha256": "ca5b07092b20b4b38e6878c7e723e86b029e2c947e560803f3f44e1545799016",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_cloud_empathy_pilot.py",
+    "sha256": "aa63026d963ca3863847583f969f16c289343dfc655edc2cdbc912125a773e49",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_cloud_evidence_b3_r4.py",
+    "sha256": "63a199a685de781a25819ecd6641f7cf44559e7d30a7f078a190de87b45806aa",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_cloud_harness_v5_b3.py",
+    "sha256": "5826a0456ffd24523c5a9b8a7f8c1505cc0ee7d94c3ff213a46b800ceccfc6d7",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_cloud_harness_v6_b3.py",
+    "sha256": "1bb3fcca2ac789b7c9ae4843bb6a68f072992f4dadb73c276c4351654934ee71",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_cloud_v3_b1.py",
+    "sha256": "ecb78be933d61c9e5939e0cb8e5dda17862e62fb6bbc08a26628377b760ca7e0",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_cloud_v3_b3.py",
+    "sha256": "d844b19dcf3c72dde1d2a389786e34e1b49471bce03cc57a982a749d6b8d49e0",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_cloud_v3_b3_r2.py",
+    "sha256": "00af4d2aced9d73d26f0fa225b567f0a4f2bfe353e2ba0cb1aed1b14752012dd",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_coordination_v4_b1.py",
+    "sha256": "0ca117c4c8221a5a7b90ff2b9f9c9b17adbf012e71304224269e764bbc5e6c9b",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_coordination_v4_b1_r2.py",
+    "sha256": "97cc6ec3206c054ddd40ed9ac256f684ff4cf0bc9d81dd85a16d5869eee7419a",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_local_v3_b1.py",
+    "sha256": "cc5a246d5c63785428b6ca269362ef9d11afc4aaf9af76d9aa98d940d314422e",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_local_v3_b1_r2.py",
+    "sha256": "7c5984d141fd6f6b1b246482c2d7b1f0c392beeae1c0861672cacce55456de89",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/score_local_v3_b3.py",
+    "sha256": "16cd8adbdc289b625723b0b0695c4b2392927ab2561120a5bf098b60b955f6f1",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/smoke_local_memory_models.py",
+    "sha256": "2b95bc3802634c1b877a808191f56e05050581a9a832b07cbf532358959b5319",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/snapshots/router_v2_dev_0_1/engine_v2.py",
+    "sha256": "d78f143754e9c9c1e36a90f500f0ce542ee902971306005693f8badc3e69d476",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/snapshots/router_v2_dev_0_1/router_v2.py",
+    "sha256": "b704d9844aded579fcef988cd76ea1541e76c3ccf74afd0acfbfc9fc30a50961",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_adaptive_runtime_v3.py",
+    "sha256": "f3b9e5f93cbdc0903b3e401a3bc71c5c95f9abb40ea1a5e85a750d75621d821b",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_architecture_v3.py",
+    "sha256": "6a52093cfcda2f7ee6c4d9fa417dff98ff29af54da4cb70f7ea939c634dbe7b0",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_coordination_harness_v5.py",
+    "sha256": "16fa6b4535f605347baffcda1160e45235b38416ecc40b28ce90ab628e617e9b",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_engine_safety_v4.py",
+    "sha256": "2c221f62fd48ec63bffa8db7866e050982c834259cee3ba3c82a04027513db1b",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_evidence_runtime_v3.py",
+    "sha256": "a6b34fe7803d28a5d49bc07844e281393dece4020956e07a5b8de1d2d32850cc",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_phase5_auth_integration.py",
+    "sha256": "4c2ecaf34b2b15ede60807194d4c1a17b56c31ed3f6515b52336c57388ab7d37",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_phase5_emptychair_gate.py",
+    "sha256": "53f2586e381f898ecac938d5edde2dd556f691f917d755f401ae419cb0b436ae",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_phase5_emptychair_integration.py",
+    "sha256": "87acbb1e43b9df773864809c9fff3f7f5260ecfe52ba99bc55222e980dd42348",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_phase5_privacy_logging.py",
+    "sha256": "f16a8efabb62efe55e360585217861ab97a753ee964b71e2ac41e249de1f0a10",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_router_v2.py",
+    "sha256": "e6e9d2db80b0988a84d7b5b389167e5caa295fb91fd40cf0d10a453da310cb85",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_safety_cradle_temporal.py",
+    "sha256": "73f070407d3261cc6d00de49759814c92e37c3d54d760a07372d47fea851578d",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_safety_external_human_validation_106.py",
+    "sha256": "e86c53a84904c6817bba3bb86558dd18ad1795a1a19a4d58b02dd5590c1a5ead",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_v3_safety_local_guard_models_240.py",
+    "sha256": "bd4b93965fbc8349227302a0bb0d0a49e87031ee11ec4540a51bacc937e83136",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_v3_safety_local_supervised_cv_240.py",
+    "sha256": "e0d3f85de2e500cb9d9687439fb34fad7f4e649f118b88c2af030d412199ed95",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/test_v3_safety_positive_screen_monotone_240.py",
+    "sha256": "6c30c540c4c945fc9d1942612050735927dc33eb3c25dbecced63946803a9781",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/train_local_v3_safety.py",
+    "sha256": "c5702316b199967ad0c548abd478e41a84373e7623cc2c9832c60d407576681c",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/validate_safety_v4_fresh.py",
+    "sha256": "4295dea9640f4f925ffe6cda371f21c6b7cfeedfaff1f24af77d2fc86267d7d9",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/verify_cloud_emotion_consistency.py",
+    "sha256": "3bf3fa67100539f7463a746933cf026c80182bde6ac87b16b282fb954fc682c7",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/development/verify_cloud_evidence_privacy.py",
+    "sha256": "a954498b4d8c671ced465be5c20fdb1e5fc583efcbada2768d2d5fc2b2080b13",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/document_b2_recent_history.py",
+    "sha256": "beeed15a801ab4d900e784483c5e1cafe8130990c260fb22bc12cd970979d338",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/epitome_scorer.py",
+    "sha256": "501b1dc09e6ed9222b7ed7f10b29e5feff4674b4fcda1cda73293b87f1f7d088",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/finalize_b1_500.py",
+    "sha256": "dd277c5ca4a87ced9018dc2d18e827210d64d2630db3be3d0af20c980e84932c",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/finalize_b2_200.py",
+    "sha256": "5f46081ea90b4980dc041f4452af13d6c0f338f43b113aa47fc29e9d1fdc85da",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/finalize_b3.py",
+    "sha256": "c445367ecfc1281339dcb2127c0cbb88ccd72120de0a6e8df59d83736c995244",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/finalize_b3_v1_expanded_240_integrity.py",
+    "sha256": "04647b65aa44f9683521c15c05ae51657df9ff6c251f2219f1b1f3db7403baad",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/finalize_full.py",
+    "sha256": "81b32872aadff3731cfa31385c568461c4f84cbeda37d1e2948865b6007dcdc6",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/models/hf_candidates/ER/modeling_empathy.py",
+    "sha256": "ff719afacb07b38f17b929103f0d39ebfdd4331aacf937103d056bf50df4d406",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/models/hf_candidates/EX/modeling_empathy.py",
+    "sha256": "ff719afacb07b38f17b929103f0d39ebfdd4331aacf937103d056bf50df4d406",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/models/hf_candidates/IP/modeling_empathy.py",
+    "sha256": "ff719afacb07b38f17b929103f0d39ebfdd4331aacf937103d056bf50df4d406",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/prepare_b3_v1_expanded_240.py",
+    "sha256": "2623e6549e2fb1286d3177a69837df2bead70ee735620dd55a7a464a5dcea75b",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/prepare_safety_v1.py",
+    "sha256": "f8e9b1162f0a5d507fb36fc80c1757ef043b2b5a0bd7644593fdcfdfd65c7f38",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/reproduce_b3_chroma_runtime_lease_copy.py",
+    "sha256": "87a371a40ce9a4b693de02d6cd3173275e6822fbe5ddf1589e926cef03c85eea",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/reset_b1_500.py",
+    "sha256": "e8d192eb267a3fd2e21b3d1a2c03205c18a10124fb38382cbed3d7661df58aa6",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/results/b1_500_candidate_verification/verify_candidate_scores.py",
+    "sha256": "da675b079c9ede77baf6c62420ed0a53b70abc08a2140ac3df4959b1db593cb6",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/results/b1_500_no_overlap/control_selection.py",
+    "sha256": "0c9b299cc3283f9063618b7a2b7b7a6f9dc85554641bb1fefc8c0150e21f3a54",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/results/b1_500_no_overlap/print_tables.py",
+    "sha256": "6f1e3d72c168fbc458c5006db5f06f01745c77c9fcc8e4c0bc99a3899c1b2ba9",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/results/b3_mixed_revised/score_b3_human_routing.py",
+    "sha256": "ded6d0cbf9a44c00dcd1be3d67bbe5acc5e0c4cc32735777318e59b95dcb6f74",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/run_b3_router_v1_240.py",
+    "sha256": "2f7501ad002dc7e9489b46c58232efba3cc2b74ff659d9013feeafc136792c01",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/run_b3_v1_expanded_240.py",
+    "sha256": "9f845df4478184689a250a2642459928d7f5ea845f35b01108b2c39dac3de42f",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/run_baseline_35.py",
+    "sha256": "c6a6ca149437b5f85113a5ad4035bddfe35c65a82bc9491e35e18615a3ff3a67",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/run_benchmark_b1_500.py",
+    "sha256": "21e32e67d87c5f42f78c57e44e88be080b9c1f90233d0cab6f61d729153bdf9b",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/run_benchmark_b2_200.py",
+    "sha256": "01fd26ee847a7e6bdcb1bec87a0387519a6f2a3357825ccafd4027a4f6a79d4c",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/run_benchmark_b2_200_revised.py",
+    "sha256": "12383e61f191fa9ba127902662b87367061805961f5e570b4162bde7663da37e",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/run_benchmark_b2_recent_history.py",
+    "sha256": "419b5603aa3212cb6ee4947fa5997714abf97fd5e65bae04b66e566353ee729d",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/run_benchmark_b3.py",
+    "sha256": "97a39efa928534c0aec25f4999a4936d457e9f485b6b75dab3e1c46ce59dec19",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/run_benchmark_b3_mixed_revised.py",
+    "sha256": "958c404778f7ec993ba19a68aaec2a76de5cf9cf5f1cd8bbb244f3493685dfd2",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/run_benchmark_full.py",
+    "sha256": "92e0c3c9d66795b59727bf1ec1185b594a9db0a59d953b5b88f324a15ada1a0b",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/run_benchmark_v5.py",
+    "sha256": "b83e7b08b7f840b6af6d2c9554c76601f8d7986fbaa2c087e0a2a0cafcc04409",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/run_safety_v1.py",
+    "sha256": "722f277ea1b79585a09cb67b0295f7268b62e7c33f7ef9717b5d3111622a3260",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/run_stability_test.py",
+    "sha256": "f79f6b0fa999413c1466bab7979cdb30b823064374154221a2f314c79ea41d02",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  },
+  {
+    "path": "backend/evaluate/benchmark/score_b3_human_routing.py",
+    "sha256": "ded6d0cbf9a44c00dcd1be3d67bbe5acc5e0c4cc32735777318e59b95dcb6f74",
+    "status": "historical reproduction or explicitly pinned dependency; new experiments use unified CLI"
+  }
+]

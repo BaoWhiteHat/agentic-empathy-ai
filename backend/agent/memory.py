@@ -17,7 +17,7 @@ class GraphMemory:
             self.verify_connection()
             print("✅ Memory Connected: Kết nối Neo4j thành công!")
         except Exception as e:
-            print(f"❌ Neo4j Connection Failed: {e}")
+            print(f"❌ Neo4j Connection Failed ({type(e).__name__})")
             self.driver = None # Đánh dấu là không có kết nối
 
     def verify_connection(self):
@@ -40,6 +40,7 @@ class GraphMemory:
         risk_level: str = "low",
         risk_type: str = "normal_support",
         raw_stored: bool = True,
+        embedding: list[float] | None = None,
     ):
         """
         Lưu một lượt hội thoại (Turn) vào Graph
@@ -55,7 +56,8 @@ class GraphMemory:
             timestamp: $timestamp,
             risk_level: $risk_level,
             risk_type: $risk_type,
-            raw_stored: $raw_stored
+            raw_stored: $raw_stored,
+            embedding: $embedding
         })
         CREATE (u)-[:HAS_TURN]->(t)
         """
@@ -69,9 +71,10 @@ class GraphMemory:
                             timestamp=time.time(),
                             risk_level=risk_level,
                             risk_type=risk_type,
-                            raw_stored=raw_stored)
+                            raw_stored=raw_stored,
+                            embedding=embedding)
         except Exception as e:
-            print(f"⚠️ Memory Write Error: {e}")
+            print(f"⚠️ Memory Write Error: {type(e).__name__}")
 
     # Stopwords to filter out when extracting keywords for relevance matching
     _STOPWORDS = {
@@ -87,6 +90,24 @@ class GraphMemory:
         """Extract meaningful keywords from a message for relevance matching."""
         words = message.lower().split()
         return [w for w in words if len(w) >= 3 and w not in self._STOPWORDS]
+
+    def get_semantic_candidates(self, user_id: str, embedding: list[float], limit: int = 80) -> list[dict]:
+        """Return owner-scoped vector neighbors when stored vectors are available."""
+        if not self.driver or not embedding: return []
+        query="""MATCH (:User {id: $user_id})-[:HAS_TURN]->(t:Turn)
+        WHERE t.embedding IS NOT NULL
+        WITH t ORDER BY t.timestamp DESC LIMIT $candidate_limit
+        WITH t, vector.similarity.cosine(t.embedding, $embedding) AS similarity
+        WHERE similarity IS NOT NULL
+        RETURN t.user_input AS input, t.ai_response AS response, t.timestamp AS time, similarity
+        ORDER BY similarity DESC LIMIT $limit"""
+        try:
+            with self.driver.session() as session:
+                return [dict(row) for row in session.run(query,user_id=user_id,embedding=embedding,limit=limit,candidate_limit=2000)]
+        except Exception as e:
+            # Neo4j releases without vector functions safely fall back to BM25.
+            print(f"⚠️ Semantic memory retrieval unavailable: {type(e).__name__}")
+            return []
 
     def get_context(self, user_id: str, limit: int = 10,
                     current_emotion: str = None,
@@ -113,7 +134,7 @@ class GraphMemory:
                     raw_history.reverse()
                     return self._format_turns(raw_history)
             except Exception as e:
-                print(f"⚠️ Error retrieving context: {e}")
+                print(f"⚠️ Error retrieving context: {type(e).__name__}")
                 return ""
 
         # --- Filtered behavior (relevance-based) ---
@@ -183,7 +204,7 @@ class GraphMemory:
                 return self._format_turns(combined)
 
         except Exception as e:
-            print(f"⚠️ Error retrieving filtered context: {e}")
+            print(f"⚠️ Error retrieving filtered context: {type(e).__name__}")
             return ""
 
     def _format_turns(self, records) -> str:
@@ -238,7 +259,7 @@ class GraphMemory:
                 return "\n".join(history_lines)
 
         except Exception as e:
-            print(f"⚠️ Error retrieving conflict history: {e}")
+            print(f"⚠️ Error retrieving conflict history: {type(e).__name__}")
             return "Lỗi khi truy xuất dữ liệu lịch sử."
 
     # --- PHẦN 2: QUẢN LÝ PROFILE (OCEAN - EMA SMOOTHING) ---
@@ -322,13 +343,13 @@ class GraphMemory:
                             n=smoothed_traits['neuroticism']
                             )
                 
-                print(f"[Memory] Updated OCEAN (EMA): {smoothed_traits}")
+                print("[Memory] Profile update completed.")
                 
                 # --- [QUAN TRỌNG NHẤT] TRẢ VỀ KẾT QUẢ CHO MAIN.PY ---
                 return smoothed_traits, deltas
 
         except Exception as e:
-            print(f"⚠️ Profile Update Error: {e}")
+            print(f"⚠️ Profile Update Error: {type(e).__name__}")
             return {}, {} # Trả về tuple rỗng nếu có lỗi
 
     def get_user_profile(self, user_id: str) -> dict:
@@ -354,7 +375,7 @@ class GraphMemory:
                 else:
                     return default_profile
         except Exception as e:
-            print(f"⚠️ Profile Read Error: {e}")
+            print(f"⚠️ Profile Read Error: {type(e).__name__}")
             return default_profile
 
     # --- PHẦN 3: QUẢN LÝ NARRATIVE (HỒ SƠ VĂN BẢN) ---
@@ -371,7 +392,7 @@ class GraphMemory:
             with self.driver.session() as session:
                 session.run(query, user_id=user_id, narrative=narrative)
         except Exception as e:
-            print(f"⚠️ Narrative Save Error: {e}")
+            print(f"⚠️ Narrative Save Error: {type(e).__name__}")
 
     def get_narrative_profile(self, user_id: str) -> str:
         """Lấy đoạn văn mô tả tâm lý người dùng"""
@@ -413,7 +434,7 @@ class GraphMemory:
             return {"id": entry_id, "title": title, "body": body,
                     "mood": mood, "timestamp": ts}
         except Exception as e:
-            print(f"⚠️ Reflection Write Error: {e}")
+            print(f"⚠️ Reflection Write Error: {type(e).__name__}")
             return {}
 
     def get_reflections(self, user_id: str, limit: int = 20) -> list:
@@ -430,7 +451,7 @@ class GraphMemory:
                 result = session.run(query, user_id=user_id, limit=limit)
                 return [dict(record) for record in result]
         except Exception as e:
-            print(f"⚠️ Reflection Read Error: {e}")
+            print(f"⚠️ Reflection Read Error: {type(e).__name__}")
             return []
 
 # --- Code test nhanh ---
@@ -445,9 +466,8 @@ if __name__ == "__main__":
         # Hàm mới trả về 2 giá trị -> Phải hứng bằng 2 biến
         profile, delta = mem.update_user_profile("test_user_ema", traits_data)
         
-        print(f"New Profile: {profile}")
-        print(f"Changes: {delta}")
+        print("Profile update completed.")
         
         mem.close()
     except Exception as e:
-        print(f"Lỗi: {e}")
+        print(f"Memory self-test failed ({type(e).__name__}).")

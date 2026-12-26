@@ -272,5 +272,5 @@ Which components should be activated? Respond in JSON only."""
                 "reasoning": decisions.get("reasoning", ""),
             }
         except Exception as e:
-            print(f"[Router] Error: {e}, falling back to RAG-only")
+            print(f"[Router] Error: {type(e).__name__}, falling back to RAG-only")
             return {"use_memory": False, "use_ocean": False, "use_rag": True, "reasoning": "fallback"}

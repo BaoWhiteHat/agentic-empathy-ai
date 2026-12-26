@@ -53,7 +53,7 @@ desktop.ini
 .agents/
 .claude/
 .codex/
-AGENTS.md
+!AGENTS.md
 CLAUDE.md
 openfilecommand.md
 
@@ -82,3 +82,36 @@ temp_speech.mp3
 
 # Large local datasets that must be supplied separately
 backend/data/LongMemEval/longmemeval_s_cleaned.json
+
+# Local stores and restricted research payloads. Keep public aggregates in research/bme11/results.
+chroma_db*/
+*.incomplete
+*.download.part
+*.pem
+*.key
+/backend/evaluate/benchmark/results/
+/backend/evaluate/benchmark/results.zip
+/backend/evaluate/sealed_b3_400/
+/backend/evaluate/unified_experiments/
+/backend/evaluate/unified_releases/
+/backend/evaluate/unified_validation/
+/backend/research_sandbox/**/index/
+/backend/research_sandbox/**/data/
+/backend/data/LongMemEval/
+/backend/data/benchmark3/
+/backend/data/epitome/*.csv
+/backend/data/empatheticdialogues/*.csv
+/docs/revision/
+/docs/manuscript_revision_handoff*
+/docs/reviewer_response_evidence*
+/tmp/
+/research/private/
+/SOULMATE_FIGURE_BME11/
+/APPENDIX_REPRODUCIBILITY.md
+/SOULMATE_FINAL_METHOD_ARCHITECTURE.md
+
+# Case registry and historical artifact lists belong to the restricted snapshot.
+/backend/evaluate/unified/registry/case_registry.json
+/backend/evaluate/unified/registry/case_exposure.json
+/backend/evaluate/unified/registry/historical_artifacts.json
+/backend/evaluate/unified/registry/epitome_future_candidates.json

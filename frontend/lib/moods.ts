@@ -39,7 +39,7 @@ export const MOODS: Mood[] = [
   { id: 'heavy', label: 'Heavy', weather: 'droplet', emoji: '😢', word: 'overwhelmed, hurting', color: 'var(--mood-heavy)', v: 0.1 },
 ];
 
-export const MOOD_STORAGE_KEY = 'soulmate_moods';
+const moodStorageKeyFor = (userId: string) => `soulmate_moods_v2_${encodeURIComponent(userId)}`;
 const MOOD_IDS = new Set(MOODS.map((m) => m.id));
 
 // Local calendar date as YYYY-MM-DD. Used everywhere a check-in is keyed by
@@ -96,10 +96,10 @@ function normalizeMoodEntries(entries: MoodEntry[]): MoodEntry[] {
   return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
-export function loadMoodEntries(): MoodEntry[] {
-  if (typeof localStorage === 'undefined') return [];
+export function loadMoodEntries(userId: string): MoodEntry[] {
+  if (!userId || typeof localStorage === 'undefined') return [];
   try {
-    const parsed = JSON.parse(localStorage.getItem(MOOD_STORAGE_KEY) || '[]');
+    const parsed = JSON.parse(localStorage.getItem(moodStorageKeyFor(userId)) || '[]');
     if (!Array.isArray(parsed)) return [];
     return normalizeMoodEntries(parsed.filter(isMoodEntry));
   } catch {
@@ -107,23 +107,28 @@ export function loadMoodEntries(): MoodEntry[] {
   }
 }
 
-export function saveMoodEntries(entries: MoodEntry[]): void {
-  if (typeof localStorage === 'undefined') return;
+export function saveMoodEntries(userId: string, entries: MoodEntry[]): void {
+  if (!userId || typeof localStorage === 'undefined') return;
   try {
-    localStorage.setItem(MOOD_STORAGE_KEY, JSON.stringify(normalizeMoodEntries(entries)));
+    localStorage.setItem(moodStorageKeyFor(userId), JSON.stringify(normalizeMoodEntries(entries)));
   } catch { /* ignore quota/private-mode storage failures */ }
 }
 
-export function getMoodEntryForDate(dateStr: string, entries = loadMoodEntries()): MoodEntry | null {
+export function clearMoodEntries(userId: string): void {
+  if (!userId || typeof localStorage === 'undefined') return;
+  try { localStorage.removeItem(moodStorageKeyFor(userId)); } catch { /* ignore */ }
+}
+
+export function getMoodEntryForDate(dateStr: string, userId: string, entries = loadMoodEntries(userId)): MoodEntry | null {
   return entries.find((entry) => entry.date === dateStr) ?? null;
 }
 
-export function saveOrUpdateTodayMoodEntry(mood: string, note: string): MoodEntry | null {
-  if (!MOOD_IDS.has(mood)) return null;
+export function saveOrUpdateTodayMoodEntry(userId: string, mood: string, note: string): MoodEntry | null {
+  if (!userId || !MOOD_IDS.has(mood)) return null;
   const today = localDateStr();
-  const entries = loadMoodEntries().filter((entry) => entry.date !== today);
+  const entries = loadMoodEntries(userId).filter((entry) => entry.date !== today);
   const entry = { date: today, mood, note, updatedAt: Date.now() };
-  saveMoodEntries([...entries, entry]);
+  saveMoodEntries(userId, [...entries, entry]);
   return entry;
 }
 
@@ -133,9 +138,9 @@ function dateDaysFrom(start: Date, days: number): Date {
   return next;
 }
 
-function dayFromEntry(date: Date, label: string, entries: MoodEntry[]): MoodDay {
+function dayFromEntry(date: Date, label: string, userId: string, entries: MoodEntry[]): MoodDay {
   const dateStr = localDateStr(date);
-  const entry = getMoodEntryForDate(dateStr, entries);
+  const entry = getMoodEntryForDate(dateStr, userId, entries);
   return {
     date: dateStr,
     label,
@@ -146,14 +151,14 @@ function dayFromEntry(date: Date, label: string, entries: MoodEntry[]): MoodDay 
 }
 
 // Reads the current Monday-to-Sunday calendar week of mood check-ins from
-// localStorage (key: 'soulmate_moods'). Client-only — callers must render after
+// user-scoped localStorage. Client-only — callers must render after
 // mount so `localStorage` is available.
-export function getWeekMoods(): { label: string; id: string | null; note: string }[] {
-  return getMoodEntriesForWeek().map((day) => ({ label: day.label, id: day.id, note: day.note }));
+export function getWeekMoods(userId: string): { label: string; id: string | null; note: string }[] {
+  return getMoodEntriesForWeek(userId).map((day) => ({ label: day.label, id: day.id, note: day.note }));
 }
 
-export function getMoodEntriesForWeek(anchor = new Date()): MoodDay[] {
-  const history = loadMoodEntries();
+export function getMoodEntriesForWeek(userId: string, anchor = new Date()): MoodDay[] {
+  const history = loadMoodEntries(userId);
   const SHORT_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const start = new Date(anchor);
   start.setHours(0, 0, 0, 0);
@@ -162,18 +167,18 @@ export function getMoodEntriesForWeek(anchor = new Date()): MoodDay[] {
   start.setDate(start.getDate() + mondayOffset);
   return Array.from({ length: 7 }, (_, i) => {
     const date = dateDaysFrom(start, i);
-    return dayFromEntry(date, SHORT_DAYS[date.getDay()], history);
+    return dayFromEntry(date, SHORT_DAYS[date.getDay()], userId, history);
   });
 }
 
-export function getMoodEntriesForMonth(anchor = new Date()): MoodDay[] {
-  const history = loadMoodEntries();
+export function getMoodEntriesForMonth(userId: string, anchor = new Date()): MoodDay[] {
+  const history = loadMoodEntries(userId);
   const year = anchor.getFullYear();
   const month = anchor.getMonth();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   return Array.from({ length: daysInMonth }, (_, i) => {
     const date = new Date(year, month, i + 1);
-    return dayFromEntry(date, String(i + 1), history);
+    return dayFromEntry(date, String(i + 1), userId, history);
   });
 }
 
