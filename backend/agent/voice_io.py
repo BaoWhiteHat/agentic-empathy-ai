@@ -1,7 +1,5 @@
 import os
 import numpy as np
-import sounddevice as sd
-import soundfile as sf
 from openai import OpenAI
 from elevenlabs.client import ElevenLabs
 
@@ -23,6 +21,9 @@ class VoiceInterface:
         chunks = []
         print("   (PTT: Recording...)")
         try:
+            import sounddevice as sd
+            import soundfile as sf
+
             with sd.InputStream(samplerate=fs, channels=1, dtype='float32') as stream:
                 while not stop_event.is_set():
                     data, _ = stream.read(chunk_samples)
