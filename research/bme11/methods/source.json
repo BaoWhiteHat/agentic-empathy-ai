@@ -1,0 +1,17 @@
+[
+  {
+    "original_path": "docs/revision/final_extension/context_selection.py",
+    "published_path": "research/bme11/methods/context_selection.py",
+    "sha256": "3063ac720f5e3377398649bf4e116e45c3449a351a643271c7ade159b6871c0f"
+  },
+  {
+    "original_path": "docs/revision/abc_campaign_v3/abc_memory_first.py",
+    "published_path": "research/bme11/methods/abc_memory_first.py",
+    "sha256": "5a650fdc3cdc5dd8d406ae0f0aefdb26dbba3f487dca14989f808fe2e237c95e"
+  },
+  {
+    "original_path": "docs/revision/guided_manuscript_v2/guidance.txt",
+    "published_path": "research/bme11/methods/guidance.txt",
+    "sha256": "c175bfe9a6c4b1cb8d94881ec262093120748ab6d7b02180965af2a354aa71ff"
+  }
+]
