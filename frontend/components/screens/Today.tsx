@@ -132,17 +132,17 @@ export function TodayScreen({ name, todayMood: todayMoodProp, ocean, narrative =
   // card immediately, and the 'reflection-saved' listener catches other writes.
   const [todayMood, setTodayMood] = useState<string | null>(null);
   useEffect(() => {
-    const entry = getMoodEntryForDate(localDateStr());
+    const entry = getMoodEntryForDate(localDateStr(), name);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate today's mood from localStorage after mount
     setTodayMood(entry?.mood ?? null);
 
     const handler = () => {
-      const e = getMoodEntryForDate(localDateStr());
+      const e = getMoodEntryForDate(localDateStr(), name);
       setTodayMood(e?.mood ?? null);
     };
     window.addEventListener('reflection-saved', handler);
     return () => window.removeEventListener('reflection-saved', handler);
-  }, []);
+  }, [name]);
   // Mirror in-session check-ins pushed down from the parent modal.
   // eslint-disable-next-line react-hooks/set-state-in-effect -- sync parent check-in completion into this card
   useEffect(() => { if (todayMoodProp) setTodayMood(todayMoodProp); }, [todayMoodProp]);
@@ -161,11 +161,11 @@ export function TodayScreen({ name, todayMood: todayMoodProp, ocean, narrative =
   const [weekMoods, setWeekMoods] = useState<ReturnType<typeof getWeekMoods>>([]);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate week strip from localStorage after mount
-    setWeekMoods(getWeekMoods());
-    const handler = () => setWeekMoods(getWeekMoods());
+    setWeekMoods(getWeekMoods(name));
+    const handler = () => setWeekMoods(getWeekMoods(name));
     window.addEventListener('reflection-saved', handler);
     return () => window.removeEventListener('reflection-saved', handler);
-  }, []);
+  }, [name]);
 
   const Greeting = (
     <div className="today-greeting" style={{ marginBottom: 28 }}>
@@ -299,7 +299,7 @@ const autoNote = (moodId: string): string => {
   return options[Math.floor(Math.random() * options.length)];
 };
 
-export function MoodCheckIn({ style = 'weather', onClose, onComplete }: { style?: string; onClose: () => void; onComplete: (id: string, next: 'talk' | 'done') => void }) {
+export function MoodCheckIn({ userId, style = 'weather', onClose, onComplete }: { userId: string; style?: string; onClose: () => void; onComplete: (id: string, next: 'talk' | 'done') => void }) {
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [note, setNote] = useState('');
@@ -311,12 +311,12 @@ export function MoodCheckIn({ style = 'weather', onClose, onComplete }: { style?
   // blank re-check-in can never overwrite a real note the user already wrote.
   const commit = (next: 'talk' | 'done') => {
     if (!picked) return;
-    const existing = getMoodEntryForDate(localDateStr());
+    const existing = getMoodEntryForDate(localDateStr(), userId);
     const cleanNote = note.trim();
     const finalNote = cleanNote.length > 0 ? cleanNote : (existing?.note || autoNote(picked));
     // Replace today's entry instead of appending — avoids duplicate same-day rows
     // and keeps every reader consistent.
-    saveOrUpdateTodayMoodEntry(picked, finalNote);
+    saveOrUpdateTodayMoodEntry(userId, picked, finalNote);
     // Notify in-page listeners (WeekStrip + the TODAY'S WEATHER card) so they
     // re-read localStorage immediately — no reload or navigation needed.
     window.dispatchEvent(new Event('reflection-saved'));

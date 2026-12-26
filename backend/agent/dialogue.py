@@ -74,5 +74,5 @@ class DialogueAgent:
             return response.strip().replace('"', "")
 
         except Exception as e:
-            print(f"Dialogue Error: {e}")
+            print(f"Dialogue Error: {type(e).__name__}")
             return "Mình đang lắng nghe đây. Bạn kể tiếp đi..."

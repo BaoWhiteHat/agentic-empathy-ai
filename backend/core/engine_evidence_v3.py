@@ -1,0 +1,130 @@
+"""Versioned research path integrated with the authenticated conversation runtime."""
+from __future__ import annotations
+import asyncio
+import time
+from dataclasses import asdict
+from agent.context_evidence_v3 import graph_candidates, select_hybrid_memory, format_memory, token_count
+from agent.listwise_memory_v3 import remote_ranking_consent
+from agent.dialogue_prompt_evidence_v3 import build_prompt
+from agent.safety_v3 import SafetyV3
+from agent.fixed_full_context_router_v3 import FixedFullContextRouterV3
+from agent.style_profile_v3 import get_style_profile
+from agent.utility_router_v3 import UtilityRouterV3  # research-only alternative; fixed context is the default
+
+class SoulMateEvidenceV3:
+    def __init__(self, system, safety=None, router=None, memory_selector=None, audit_selection=False):
+        self.system = system
+        self.safety = safety or SafetyV3()
+        # Matched B3 development found UtilityRouterV3's broad suppression
+        # quality-inferior; retain it as an injectable research candidate.
+        self.router = router or FixedFullContextRouterV3()
+        self.memory_selector = memory_selector
+        self.audit_selection = audit_selection
+
+    @staticmethod
+    def _style_guidance(traits):
+        guidance=[]
+        for trait,value in traits.items():
+            if type(value) not in (int,float): continue
+            if trait=="conscientiousness" and value>=.7: guidance.append("prefers clear steps when planning")
+            elif trait=="conscientiousness" and value<=.3: guidance.append("prefers flexible, low-pressure plans")
+            elif trait=="openness" and value>=.7: guidance.append("may appreciate exploring more than one perspective")
+            elif trait=="openness" and value<=.3: guidance.append("may appreciate concrete, practical options")
+            elif trait=="extraversion" and value>=.7: guidance.append("may appreciate a conversational follow-up")
+            elif trait=="extraversion" and value<=.3: guidance.append("may prefer a measured reply without many questions")
+            elif trait=="agreeableness" and value>=.7: guidance.append("may appreciate a warm, collaborative tone")
+            elif trait=="agreeableness" and value<=.3: guidance.append("may prefer concise directness")
+            elif trait=="neuroticism" and value>=.7: guidance.append("may appreciate gentle reassurance when discussing uncertainty")
+            elif trait=="neuroticism" and value<=.3: guidance.append("may prefer a matter-of-fact tone")
+        return "; ".join(guidance)
+
+    async def process_brain_agentic(self, user_input, user_id, emotion, save_ai_response=True, mode="messaging", recent_history="", precomputed_safety=None, question_date=None, persist_turn=True):
+        if mode not in ("messaging", "voice"):
+            raise ValueError("research-v3 supports messaging and voice, not EmptyChair roleplay")
+        system = self.system
+        safety = precomputed_safety or await asyncio.to_thread(self.safety.classify, user_input, recent_history)
+        decision = {"use_memory":False, "use_ocean":False, "use_rag":False,
+                    "rag_retrieval_active":False,"rag_examples_injected":False,"version":"research-v3"}
+        # Restrict all external context, profile access, and persistence when screen
+        # reports distress, clinical boundary, crisis, or uncertainty.
+        if safety.restricted:
+            if safety.risk_type == "self_harm_or_suicide":
+                response = system.safety.policy.immediate_response(safety.risk_type, user_input, emotion)
+            elif safety.risk_type == "clinical_boundary":
+                response = "I can listen and help you think about what you're experiencing, but I can't diagnose or prescribe. A qualified professional can help you assess this."
+            else:
+                response = "I'm sorry things feel difficult. Are you safe right now, and is there someone you trust you can reach out to? If you may be in immediate danger, contact local emergency services."
+            return response, decision, asdict(safety)
+        operational = {"memory_retrieval_s":0.0,"candidate_turns":0,"semantic_candidates":0,"selected_turns":0,"selected_memory_characters":0}
+        memory = getattr(system, "memory", None)
+        knowledge=system.knowledge
+        rag_started=time.monotonic()
+        if callable(getattr(knowledge,"retrieve_examples_with_embedding",None)):
+            rag_candidates,query_embedding,rag_relevance=await asyncio.to_thread(knowledge.retrieve_examples_with_embedding,user_input,emotion,2)
+        else:
+            rag_candidates=await asyncio.to_thread(knowledge.retrieve_examples,user_input,emotion,2)
+            query_embedding,rag_relevance=None,0.0
+        rag_candidates=(rag_candidates or "")[:3000]
+        decision["rag_retrieval_active"]=True
+        operational["rag_retrieval_s"]=round(time.monotonic()-rag_started,4)
+        operational["rag_characters_available"]=len(rag_candidates)
+        operational["rag_top_relevance"]=round(float(rag_relevance or 0),4)
+        rows = []
+        if memory and memory.driver:
+            started=time.monotonic()
+            candidates = await asyncio.to_thread(graph_candidates, memory, user_id)
+            semantic_candidates=[]
+            async def hybrid():
+                nonlocal semantic_candidates
+                if query_embedding is not None:
+                    semantic_candidates=await asyncio.to_thread(memory.get_semantic_candidates,user_id,query_embedding,80)
+                return select_hybrid_memory(user_input,candidates,semantic_candidates,limit=10,token_budget=1200)
+            ranking = {'status':'hybrid_fallback'}
+            if self.memory_selector and await asyncio.to_thread(remote_ranking_consent, memory, user_id):
+                try:
+                    from datetime import datetime, timezone
+                    date = question_date or datetime.now(timezone.utc).date().isoformat()
+                    rows, ranking = await asyncio.to_thread(self.memory_selector.select, user_input, candidates,
+                                                            question_date=date, token_budget=1200, limit=10)
+                except Exception as exc:
+                    ranking = {'status':'hybrid_fallback', 'error_type':type(exc).__name__}
+                    rows=await hybrid()
+            else:
+                rows=await hybrid()
+            operational.update({"memory_retrieval_s":round(time.monotonic()-started,4),"candidate_turns":len(candidates),"semantic_candidates":len(semantic_candidates),"selected_turns":len(rows),"memory_token_budget":1200})
+            operational['memory_ranking'] = ranking
+            if self.audit_selection:
+                operational['selected_record_ids'] = [r.get('record_id') for r in rows]
+        profile = {}
+        if memory and memory.driver:
+            try: profile = await asyncio.to_thread(get_style_profile, memory, user_id)
+            except Exception: profile = {}
+        candidate_memory = format_memory(rows)
+        route=await asyncio.to_thread(self.router.decide,user_input,candidate_memory,profile,emotion=emotion,rag_available=bool(rag_candidates),rag_relevance=rag_relevance)
+        decision.update({"use_memory":route.memory,"use_ocean":route.ocean,"use_rag":route.rag,
+                         "rag_examples_injected":route.rag,
+                         "utility_source":route.source,"router_prompt_tokens":route.prompt_tokens,
+                         "router_completion_tokens":route.completion_tokens})
+        rag=rag_candidates if route.rag else ""
+        operational["selected_rag_characters"]=len(rag)
+        operational["selected_memory_characters"]=len(candidate_memory if route.memory else "")
+        operational["selected_memory_tokens"]=token_count(candidate_memory if route.memory else "")
+        operational["router_api_calls"]=0
+        operational["router_api_tokens"]=0
+        operational["rag_retrieval_active"]=True
+        operational["rag_examples_injected"]=route.rag
+        operational["rag_injection_relevance_floor"]=self.router.RAG_RELEVANCE_FLOOR
+        decision["operational_metrics"]=operational
+        prompt = build_prompt(user_input, emotion, candidate_memory if route.memory else "",
+                              self._style_guidance(profile.get("traits", {})) if route.ocean else "none", rag, question_date)
+        generation_started=time.monotonic()
+        llm=system.dialogue.llm
+        invoke = llm.bind(max_tokens=220).invoke if callable(getattr(llm,"bind",None)) else llm.invoke
+        response_message = await asyncio.to_thread(invoke, prompt)
+        operational["generation_s"]=round(time.monotonic()-generation_started,4)
+        usage=getattr(response_message,"usage_metadata",None) or {}
+        decision["generation_usage"]={"input_tokens":usage.get("input_tokens"),"output_tokens":usage.get("output_tokens"),"total_tokens":usage.get("total_tokens"),"model":getattr(getattr(response_message,"response_metadata",{}),"get",lambda *_:None)("model_name")}
+        response = str(getattr(response_message, "content", response_message)).strip()
+        if persist_turn and memory and memory.driver:
+            await asyncio.to_thread(memory.add_turn, user_id, user_input, emotion, response if save_ai_response else "", risk_level="low", risk_type="normal_support", raw_stored=True, embedding=query_embedding)
+        return response, decision, asdict(safety)

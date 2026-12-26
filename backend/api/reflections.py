@@ -67,7 +67,7 @@ async def delete_reflection(
     except HTTPException:
         raise
     except Exception as e:
-        print(f"⚠️ Reflection Delete Error: {e}")
+        print(f"⚠️ Reflection delete error: {type(e).__name__}")
         raise HTTPException(status_code=500, detail="Failed to delete reflection")
     if not deleted:
         raise HTTPException(status_code=404, detail="Reflection not found")

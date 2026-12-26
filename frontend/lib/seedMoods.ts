@@ -46,8 +46,9 @@ const DEMO_SEED: MoodEntry[] = [
 
 // Existing dates always win. This populates missing demo days without replacing
 // real check-ins or removing mood history outside the demo range.
-export function seedDemoMoods(): void {
-  const existing = loadMoodEntries();
+export function seedDemoMoods(userId: string): void {
+  if (!userId) return;
+  const existing = loadMoodEntries(userId);
   // Remove only the previously seeded July 2 mock. A real or edited check-in
   // has an updatedAt timestamp and is deliberately preserved.
   const retainedExisting = existing.filter((entry) => !(
@@ -60,7 +61,7 @@ export function seedDemoMoods(): void {
   const missingDemoEntries = DEMO_SEED.filter((entry) => !existingDates.has(entry.date));
 
   if (retainedExisting.length !== existing.length || missingDemoEntries.length > 0) {
-    saveMoodEntries([...retainedExisting, ...missingDemoEntries]);
+    saveMoodEntries(userId, [...retainedExisting, ...missingDemoEntries]);
   }
 
   // Nudge the week strip, Today card, and mood journal to re-read localStorage.

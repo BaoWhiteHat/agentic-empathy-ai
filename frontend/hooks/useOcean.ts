@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { OceanData } from '../components/ui/Ocean';
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000';
+import { API_URL as BASE_URL } from '../lib/api';
 
 const DEFAULT_OCEAN: OceanData = {
   openness: 0.5,
@@ -31,8 +31,7 @@ export interface OceanProfile {
 
 /**
  * Fetches GET /api/ocean/{userId} (scores 0–1 + narrative) on mount and refreshes
- * every 5s. `userId` originates from UserContext, which is hydrated from
- * localStorage (`soulmate_user_id`).
+ * every 5s. `userId` originates from the server-issued HttpOnly session.
  */
 export function useOcean(userId: string): OceanProfile {
   const [ocean, setOcean] = useState<OceanData>(DEFAULT_OCEAN);
@@ -48,6 +47,7 @@ export function useOcean(userId: string): OceanProfile {
       try {
         const res = await fetch(`${BASE_URL}/api/ocean/${userId}`, {
           signal: controller.signal,
+          credentials: 'include',
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();

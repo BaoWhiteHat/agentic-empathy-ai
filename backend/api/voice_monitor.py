@@ -65,14 +65,14 @@ manager = VoiceMonitorManager()
 @router.websocket("/ws/voice-monitor/{user_id}")
 async def voice_monitor_ws(websocket: WebSocket, user_id: str):
     await manager.connect(user_id, websocket)
-    print(f"Voice monitor client [{user_id}] connected.")
+    print("Voice monitor client connected.")
 
     try:
         while True:
             await websocket.receive_text()
     except WebSocketDisconnect:
         manager.disconnect(user_id, websocket)
-        print(f"Voice monitor client [{user_id}] disconnected.")
+        print("Voice monitor client disconnected.")
 
 
 @router.post("/api/voice-monitor/{user_id}/event")

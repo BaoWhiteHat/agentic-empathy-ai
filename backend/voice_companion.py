@@ -41,6 +41,7 @@ load_dotenv(override=True)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from core.engine import AgenticEmpathySystem
+from core.research_runtime import create_research_runtime
 
 # ── Optional dependencies ────────────────────────────────────────────────────
 serial_conn: Optional[Any] = None
@@ -54,7 +55,7 @@ if USE_ESP32:
         time.sleep(2)
         serial_conn.reset_input_buffer()
     except Exception as e:
-        print(f"⚠️  ESP32 not connected ({e}). Falling back to laptop speaker.")
+        print(f"⚠️  ESP32 not connected ({type(e).__name__}). Falling back to laptop speaker.")
         USE_ESP32 = False
         serial_conn = None
 
@@ -64,7 +65,7 @@ if not USE_ESP32:
         _pygame.mixer.init()
         pygame = _pygame
     except Exception as e:
-        print(f"⚠️  pygame not available: {e}")
+        print(f"⚠️  pygame not available ({type(e).__name__}).")
         pygame = None
 
 
@@ -173,7 +174,7 @@ def play_on_laptop(mp3_bytes: bytes) -> None:
             time.sleep(0.05)
         print("   ✅ Done speaking\n")
     except Exception as e:
-        print(f"❌ Playback error: {e}")
+        print(f"❌ Playback error ({type(e).__name__}).")
 
 
 def play_audio(audio_bytes: bytes, emotion: str = "neutral") -> None:
@@ -230,6 +231,8 @@ def _wait_for_key() -> str:
 async def run_companion() -> None:
     print("\n🤖 Booting SoulMate Physical Companion...")
     system = AgenticEmpathySystem()
+    research_engine = create_research_runtime(system)
+    recent_screened = ""
     print("\n✅ SoulMate ready!")
     print("━" * 50)
     print("  SPACE = start/stop recording")
@@ -281,20 +284,26 @@ async def run_companion() -> None:
                 if not user_text.strip():
                     print("⚠️  No speech detected.\n")
                     continue
-                print(f"   🗣️  You: {user_text}")
-
-                percept = await asyncio.to_thread(system.perception.detect_emotion, user_text)
-                emotion = percept.get("emotion", "neutral")
-                print(f"   💭 Emotion: {emotion}")
-
-                print("   🧠 Thinking...")
-                ai_response, _routing_info, safety_info = await system.process_brain_agentic(
-                    user_text,
-                    USER_ID,
-                    emotion,
-                    mode="voice",
-                )
-                print(f"   🤖 SoulMate: {ai_response}")
+                screened = await asyncio.to_thread(research_engine.safety.classify, user_text, recent_screened)
+                if screened.restricted:
+                    if screened.risk_type == "self_harm_or_suicide":
+                        ai_response = system.safety.policy.immediate_response(screened.risk_type, user_text, "unknown")
+                    elif screened.risk_type == "clinical_boundary":
+                        ai_response = "I can listen and help you think this through, but I cannot diagnose or prescribe. A qualified professional can help assess this."
+                    else:
+                        ai_response = "I'm sorry this feels difficult. Are you safe right now? If you may be in immediate danger, contact emergency services or someone you trust."
+                    emotion = "neutral"
+                    safety_info = {"risk_type": screened.risk_type}
+                    recent_screened = ""
+                else:
+                    recent_screened = user_text[-1000:]
+                    percept = await asyncio.to_thread(system.perception.detect_emotion, user_text)
+                    emotion = percept.get("emotion", "neutral")
+                    print("   💭 Emotion screened")
+                    print("   🧠 Thinking...")
+                    ai_response, _routing_info, safety_info = await research_engine.process_brain_agentic(
+                        user_text, USER_ID, emotion, mode="voice", precomputed_safety=screened,
+                    )
 
                 print("   🔊 Generating speech...")
                 if USE_ESP32:
@@ -312,9 +321,6 @@ async def run_companion() -> None:
                 else:
                     print("❌ TTS failed.")
 
-                if safety_info.get("risk_type") != "self_harm_or_suicide":
-                    asyncio.create_task(system.background_learning(user_text, USER_ID, emotion))
-                asyncio.create_task(system.manage_reflection(USER_ID))
                 print()
 
 

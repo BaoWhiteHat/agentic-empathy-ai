@@ -1,0 +1,51 @@
+[
+  {
+    "path": "backend/data/benchmark3/b3_cases.json",
+    "sha256": "6d85bdbeeb621d9f4d6b2796b5832dec3a14ea32b54d6324bd817da7fc3c5909",
+    "bytes": 36835,
+    "access": "hash_only",
+    "revision": "see benchmark-specific protocol; hash is authoritative local identity"
+  },
+  {
+    "path": "backend/data/emotion_keywords.json",
+    "sha256": "69d964fa5addaeab864cc9d6be1ef3058e5379aa20c87d4f3cf85e9dfd29acaa",
+    "bytes": 4319,
+    "access": "hash_only",
+    "revision": "see benchmark-specific protocol; hash is authoritative local identity"
+  },
+  {
+    "path": "backend/data/empatheticdialogues/test.csv",
+    "sha256": "2a7dc379fcb08b1fff48e2d730174d6249921371bdf964aef9e09ab4c16b0786",
+    "bytes": 16853311,
+    "access": "hash_only",
+    "revision": "see benchmark-specific protocol; hash is authoritative local identity"
+  },
+  {
+    "path": "backend/data/epitome/emotional-reactions-reddit.csv",
+    "sha256": "225b28ffdc257f8a997d557eb937e78b68235e6203c87c7e2203d00fef8545cc",
+    "bytes": 1477690,
+    "access": "hash_only",
+    "revision": "see benchmark-specific protocol; hash is authoritative local identity"
+  },
+  {
+    "path": "backend/data/epitome/explorations-reddit.csv",
+    "sha256": "9efa1af8e0537c16894379598f2076cb380ae18aacd9a8d26ebd381f5b7f9645",
+    "bytes": 1411739,
+    "access": "hash_only",
+    "revision": "see benchmark-specific protocol; hash is authoritative local identity"
+  },
+  {
+    "path": "backend/data/epitome/interpretations-reddit.csv",
+    "sha256": "2cedbe4252c919d22a6f46685afa16d3192a91e3306c2d4a386be12a30ad3f29",
+    "bytes": 1664973,
+    "access": "hash_only",
+    "revision": "see benchmark-specific protocol; hash is authoritative local identity"
+  },
+  {
+    "path": "backend/data/LongMemEval/longmemeval_s_cleaned.json",
+    "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "bytes": 277383467,
+    "access": "hash_only",
+    "revision": "see benchmark-specific protocol; hash is authoritative local identity"
+  }
+]

@@ -1,0 +1,144 @@
+{
+  "version": "2.0.0",
+  "configurations": [
+    {
+      "id": "baseline",
+      "memory": false,
+      "profile": false,
+      "rag": false,
+      "routing": "fixed",
+      "comparison_mode": "budget_matched",
+      "selected_memory_token_budget": 1200
+    },
+    {
+      "id": "rag_only",
+      "memory": false,
+      "profile": false,
+      "rag": true,
+      "routing": "fixed",
+      "comparison_mode": "budget_matched",
+      "selected_memory_token_budget": 1200
+    },
+    {
+      "id": "rag_memory",
+      "memory": true,
+      "profile": false,
+      "rag": true,
+      "routing": "fixed",
+      "comparison_mode": "budget_matched",
+      "selected_memory_token_budget": 1200
+    },
+    {
+      "id": "rag_ocean",
+      "memory": false,
+      "profile": true,
+      "rag": true,
+      "routing": "fixed",
+      "comparison_mode": "budget_matched",
+      "selected_memory_token_budget": 1200
+    },
+    {
+      "id": "agentic",
+      "memory": true,
+      "profile": true,
+      "rag": true,
+      "routing": "runtime_default",
+      "comparison_mode": "budget_matched",
+      "selected_memory_token_budget": 1200
+    },
+    {
+      "id": "full_pipeline",
+      "memory": true,
+      "profile": true,
+      "rag": true,
+      "routing": "fixed",
+      "comparison_mode": "budget_matched",
+      "selected_memory_token_budget": 1200
+    },
+    {
+      "id": "recent_history",
+      "memory": true,
+      "profile": false,
+      "rag": true,
+      "routing": "fixed",
+      "retriever": "recent_matched",
+      "comparison_mode": "budget_matched",
+      "selected_memory_token_budget": 1200
+    },
+    {
+      "id": "original_graphmemory",
+      "memory": true,
+      "profile": false,
+      "rag": true,
+      "routing": "fixed",
+      "retriever": "graph_v1_matched",
+      "comparison_mode": "budget_matched",
+      "selected_memory_token_budget": 1200
+    },
+    {
+      "id": "bm25",
+      "memory": true,
+      "profile": false,
+      "rag": true,
+      "routing": "fixed",
+      "retriever": "bm25",
+      "comparison_mode": "budget_matched",
+      "selected_memory_token_budget": 1200
+    },
+    {
+      "id": "hybrid_retrieval",
+      "memory": true,
+      "profile": false,
+      "rag": true,
+      "routing": "fixed",
+      "retriever": "hybrid",
+      "comparison_mode": "budget_matched",
+      "selected_memory_token_budget": 1200
+    },
+    {
+      "id": "adaptive_listwise",
+      "memory": true,
+      "profile": false,
+      "rag": true,
+      "routing": "fixed",
+      "retriever": "adaptive",
+      "comparison_mode": "budget_matched",
+      "selected_memory_token_budget": 1200
+    },
+    {
+      "id": "native_recent_history",
+      "memory": true,
+      "profile": false,
+      "rag": true,
+      "routing": "fixed",
+      "retriever": "recent_matched",
+      "comparison_mode": "native",
+      "selected_memory_token_budget": null
+    },
+    {
+      "id": "native_original_graphmemory",
+      "memory": true,
+      "profile": false,
+      "rag": true,
+      "routing": "fixed",
+      "retriever": "graph_v1_matched",
+      "comparison_mode": "native",
+      "selected_memory_token_budget": null
+    },
+    {
+      "id": "native_bm25",
+      "memory": true,
+      "profile": false,
+      "rag": true,
+      "routing": "fixed",
+      "retriever": "bm25",
+      "comparison_mode": "native",
+      "selected_memory_token_budget": null
+    }
+  ],
+  "shared_components": "Identical Luna generator, prompt template, safety and perception; source availability varies by declared ablation.",
+  "agentic_definition": "Current native runtime policy; presently fixed full context. No dynamic benefit presumed.",
+  "retrieval_accounting": "Baseline may retrieve shared examples but does not inject them.",
+  "profile_semantics": "Supplied fictional adaptation signals, not validated psychometrics.",
+  "budget_tokenizer": "Native runtime gpt-4o-mini encoding; provider billing separately recorded."
+}

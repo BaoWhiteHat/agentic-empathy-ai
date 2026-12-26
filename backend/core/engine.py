@@ -22,11 +22,11 @@ from agent.safety import SafetyGuardrail
 
 
 class AgenticEmpathySystem:
-    def __init__(self):
+    def __init__(self, knowledge_db_path: str = "./chroma_db"):
         print("Booting SoulMate System Core...")
         self.perception = PerceptionAgent()
         self.inference = InferenceAgent()
-        self.knowledge = KnowledgeAgent(reset_db=False)
+        self.knowledge = KnowledgeAgent(db_path=knowledge_db_path, reset_db=False)
         self.dialogue = DialogueAgent()
         self.voice_io = VoiceInterface()
         self.router = RouterAgent()
@@ -47,7 +47,7 @@ class AgenticEmpathySystem:
                 print("Graph Memory Connected")
         except Exception as e:
             self.memory = None
-            print(f"Memory Disconnected: {e}")
+            print(f"Memory Disconnected ({type(e).__name__}).")
 
         # ── EmptyChair Hybrid Safety (DistilBERT + threshold + keyword) ──
         try:
@@ -58,7 +58,7 @@ class AgenticEmpathySystem:
             print("EmptyChair Hybrid Safety Loaded (DistilBERT ready)")
         except Exception as e:
             self.emptychair_safety = None
-            print(f"EmptyChair Hybrid Safety Failed to Load: {e}")
+            print(f"EmptyChair Hybrid Safety Failed to Load ({type(e).__name__}).")
             print("→ EmptyChair will run without DistilBERT-based safety routing.")
 
         # Truyền emptychair_safety vào agent
@@ -67,8 +67,10 @@ class AgenticEmpathySystem:
             emptychair_safety=self.emptychair_safety,
         )
 
-    async def background_learning(self, user_input, user_id, emotion):
-        """Task 1: Update OCEAN personality scores (runs in background)"""
+    async def background_learning(self, user_input, user_id, emotion, *, consent=False):
+        """Optional legacy profiling hook; inactive without explicit consent."""
+        if not consent:
+            return
         if not self.memory or not self.memory.driver:
             return
 
@@ -86,27 +88,24 @@ class AgenticEmpathySystem:
     def _print_stat_changes(self, deltas):
         if not deltas:
             return
-        print("\n   [STATS UPDATE]")
-        for trait, change in deltas.items():
-            direction = "UP" if change > 0 else "DOWN"
-            sign = "+" if change > 0 else ""
-            print(f"      {direction} {trait.capitalize()}: {sign}{change:.3f}")
-        print("")
+        print("Profile update completed.")
 
     def _append_safety_reason(self, base_reason: str, extra_reason: str) -> str:
         if base_reason:
             return f"{base_reason} | {extra_reason}"
         return extra_reason
 
-    async def manage_reflection(self, user_id):
-        """Task 2: Narrative reflection every 10 turns per user (runs in background)"""
+    async def manage_reflection(self, user_id, *, consent=False):
+        """Optional history reflection; it is never scheduled without consent."""
+        if not consent:
+            return
         self.user_turn_counters[user_id] = self.user_turn_counters.get(user_id, 0) + 1
-
         if self.user_turn_counters[user_id] % 10 == 0:
-            print(f"\n[System] Reflecting on history for {user_id}...")
-            await asyncio.to_thread(self._run_reflection_logic, user_id)
+            await asyncio.to_thread(self._run_reflection_logic, user_id, consent=True)
 
-    def _run_reflection_logic(self, user_id):
+    def _run_reflection_logic(self, user_id, *, consent=False):
+        if not consent:
+            return
         if not self.memory or not self.memory.driver:
             return
         history_str = self.memory.get_context(user_id, limit=20)
@@ -286,9 +285,6 @@ class AgenticEmpathySystem:
                 decisions.get("reasoning", ""),
                 "safety: RAG and OCEAN disabled for clinical boundary",
             )
-
-        print(f"  [Router] {decisions['reasoning']}")
-        print(f"  [Router] RAG={decisions['use_rag']}, Memory={decisions['use_memory']}, OCEAN={decisions['use_ocean']}")
 
         response = await self.process_brain(
             user_input=user_input,

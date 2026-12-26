@@ -1,4 +1,5 @@
 // hooks/useChat.ts
+import { socketUrl } from '../lib/api';
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'; // useCallback kept for sendMessage
 import { useUser } from '../context/UserContext';
 import { usePathname } from 'next/navigation';
@@ -154,7 +155,7 @@ export const useChat = (modeOverride?: ChatMode) => {
     intentionalCloseRef.current = false;
 
     const connect = () => {
-      const ws = new WebSocket(`ws://localhost:8000/ws/chat/${userId}`);
+      const ws = new WebSocket(socketUrl(`/ws/chat/${userId}`));
       wsRef.current = ws;
 
       ws.onmessage = (event) => {

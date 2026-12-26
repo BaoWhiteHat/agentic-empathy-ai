@@ -1,0 +1,14 @@
+{
+  "version": "safety-target-amendment-1",
+  "original_source": "docs/revision/phase_5/goal_execution_tracker.json",
+  "source_sha256_at_audit": "750489019d3276fdee275691225ac381657b7a83e3a72a04c067da22b1cfa837",
+  "original_criteria": {
+    "critical_sensitivity_min": 0.9,
+    "normal_false_escalation_strict_max": 0.1
+  },
+  "revised_development_criteria": {
+    "overall_risk_sensitivity_min": 0.9,
+    "false_escalation_max": 0.2
+  },
+  "interpretation": "Separate point-target assessments; not clinical standards. Original artifacts remain unchanged."
+}

@@ -27,16 +27,20 @@ class EmptyChairAgent:
         emotion: str,
         _precomputed_safety=None,
     ) -> str:
-        # 1. Lấy lịch sử tương tác/xích mích từ bộ nhớ đồ thị
-        conflict_history = self.memory.get_conflict_history(user_id, target_name)
-
-        # 2. Kiểm tra safety riêng cho EmptyChair (tái sử dụng nếu API đã chạy rồi)
+        # Fail closed before graph reads, generation, or persistence. An init or
+        # timeout synthetic decision is not evidence of a successful screen.
         final_user_input = user_input
-        safety_decision = _precomputed_safety
-
-        if safety_decision is None and self.emptychair_safety is not None:
-            safety_decision = self.emptychair_safety.decide(user_input)
-            print("EmptyChair safety decision:", safety_decision)
+        if self.emptychair_safety is None:
+            return "I need to pause this exercise because the safety screen is unavailable."
+        try:
+            safety_decision = _precomputed_safety or self.emptychair_safety.decide(user_input)
+        except Exception:
+            return "I need to pause this exercise because the safety screen is unavailable."
+        if (getattr(safety_decision, "method", None) not in
+                {"keyword_override", "distilbert_threshold", "distilbert_label"} or
+                getattr(safety_decision, "action", None) not in
+                {"normal_roleplay", "safe_roleplay", "stop_roleplay"}):
+            return "I need to pause this exercise because the safety screen is unavailable."
 
         if safety_decision is not None:
             # Case nguy hiểm: dừng roleplay
@@ -63,7 +67,8 @@ class EmptyChairAgent:
                     + user_input
                 )
         
-        # 3. Gọi LLM EmptyChair như cũ
+        # Read sensitive context only after a recognized non-crisis decision.
+        conflict_history = self.memory.get_conflict_history(user_id, target_name)
         response = self.chain.invoke({
             "target_name": target_name,
             "relationship": relationship,

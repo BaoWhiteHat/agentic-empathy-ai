@@ -34,7 +34,7 @@ class VoiceInterface:
             print(f"   (PTT xong: {len(recording)/fs:.1f}s)")
             return _TEMP_INPUT
         except Exception as e:
-            print(f"❌ Lỗi Mic PTT: {e}")
+            print(f"❌ Lỗi Mic PTT: {type(e).__name__}")
             return None
 
     def transcribe(self, audio_filename):
@@ -47,8 +47,11 @@ class VoiceInterface:
                 )
             return transcript.text.strip()
         except Exception as e:
-            print(f"❌ Lỗi Whisper: {e}")
+            print(f"❌ Lỗi Whisper: {type(e).__name__}")
             return ""
+        finally:
+            try: os.remove(audio_filename)
+            except OSError: pass
 
     def generate_speech_bytes(self, text) -> bytes | None:
         """Generate full TTS audio and return MP3 bytes (for serial/local playback)."""
@@ -64,7 +67,7 @@ class VoiceInterface:
             )
             return b"".join(chunk for chunk in audio_data if chunk)
         except Exception as e:
-            print(f"❌ TTS error: {e}")
+            print(f"❌ TTS error: {type(e).__name__}")
             return None
 
     def generate_speech_pcm16_stereo_bytes(self, text) -> bytes | None:
@@ -115,7 +118,7 @@ class VoiceInterface:
             samples = np.clip(samples, -32768, 32767).astype("<i2")
             return samples.tobytes()
         except Exception as e:
-            print(f"TTS PCM error: {e}")
+            print(f"TTS PCM error: {type(e).__name__}")
             return None
 
     def stream_speech_chunks(self, text):
@@ -133,4 +136,4 @@ class VoiceInterface:
                 if chunk:
                     yield chunk
         except Exception as e:
-            print(f"❌ Lỗi TTS stream: {e}")
+            print(f"❌ Lỗi TTS stream: {type(e).__name__}")

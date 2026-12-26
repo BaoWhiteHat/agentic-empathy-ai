@@ -5,11 +5,10 @@ import re
 import sys
 import threading
 import time
-import traceback
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Depends
 from core.dependencies import get_system
 from core.engine import AgenticEmpathySystem
-from agent.emptychair_safety import EmptyChairSafetyDecision
+from core.research_runtime import create_research_runtime
 
 ELEVATED_MODE_DURATION_SECONDS = 30 * 60
 BREATHING_LOCKOUT_SECONDS = 15
@@ -24,7 +23,6 @@ EMPTY_CHAIR_LIFECYCLE_ACTIONS = frozenset({
 })
 
 empty_chair_sessions = {}
-onboarding_sessions = {}
 
 ONBOARDING_QUESTIONS = [
     (
@@ -74,30 +72,6 @@ def _get_or_create_session(user_id: str) -> dict:
     for key, value in _default_empty_chair_session().items():
         session.setdefault(key, value)
     return session
-
-
-def _build_init_synthetic_decision() -> EmptyChairSafetyDecision:
-    return EmptyChairSafetyDecision(
-        risk_type="normal_support",
-        risk_level="low",
-        action="normal_roleplay",
-        predicted_label="system_init",
-        suicidewatch_probability=0.0,
-        method="init_bypass",
-        reason="System init payload — safety bypassed.",
-    )
-
-
-def _build_timeout_synthetic_decision() -> EmptyChairSafetyDecision:
-    return EmptyChairSafetyDecision(
-        risk_type="high_distress",
-        risk_level="medium",
-        action="safe_roleplay",
-        predicted_label="timeout_fallback",
-        suicidewatch_probability=0.0,
-        method="timeout_fallback",
-        reason="DistilBERT inference timed out — defaulting to safe roleplay.",
-    )
 
 
 def _is_in_elevated_window(session: dict, now: float) -> bool:
@@ -174,42 +148,6 @@ async def _handle_empty_chair_action(
         return
 
 
-def _is_new_user(system: AgenticEmpathySystem, user_id: str) -> bool:
-    if not system.memory or not system.memory.driver:
-        return False
-    try:
-        profile = system.memory.get_user_profile(user_id)
-        values = list(profile.values())
-        return all(abs(v - 0.5) < 0.01 for v in values)
-    except Exception:
-        return False
-
-
-def _warm_start_ocean_from_text(
-    system: AgenticEmpathySystem,
-    user_id: str,
-    combined_text: str,
-    emotion: str,
-):
-    if not system.memory or not system.memory.driver:
-        return
-    try:
-        default_profile = (
-            "openness: 0.5, conscientiousness: 0.5, "
-            "extraversion: 0.5, agreeableness: 0.5, neuroticism: 0.5"
-        )
-        initial_traits = system.inference.infer_traits(
-            text=combined_text,
-            emotion=emotion,
-            response_time="normal",
-            past_profile=default_profile
-        )
-        system.memory.update_user_profile(user_id, initial_traits)
-        print(f"OCEAN warm-started for [{user_id}]: {initial_traits}")
-    except Exception as e:
-        print(f"OCEAN warm-start failed: {e}")
-
-
 async def _stream_tts_to_ws(websocket: WebSocket, voice_io, text: str):
     loop = asyncio.get_event_loop()
     queue: asyncio.Queue = asyncio.Queue()
@@ -245,16 +183,12 @@ async def websocket_chat(
 ):
     await websocket.accept()
     session_start_time = time.time()
-    print(f"Web Client [{user_id}] connected.")
+    print("Web chat client connected.")
 
-    if _is_new_user(system, user_id):
-        onboarding_sessions[user_id] = {"step": 0, "answers": []}
-        await websocket.send_json({
-            "type": "message",
-            "content": ONBOARDING_QUESTIONS[0],
-            "mode": "messaging",
-        })
-        print(f"Onboarding started for new user [{user_id}]")
+    # The web onboarding already handles introduction. Do not read a profile or
+    # infer traits from unscreened onboarding answers on connection.
+    research_engine = create_research_runtime(system)
+    recent_screened = ""
 
     recording_stop_event: threading.Event | None = None
     recording_task: asyncio.Task | None = None
@@ -293,7 +227,6 @@ async def websocket_chat(
                 recording_task = None
                 if audio_file:
                     user_text = await asyncio.to_thread(system.voice_io.transcribe, audio_file)
-                await websocket.send_json({"type": "user_speech", "content": user_text})
             else:
                 user_text = payload.get("text", "").strip()
 
@@ -301,41 +234,27 @@ async def websocket_chat(
                 await websocket.send_json({"type": "status", "content": "idle"})
                 continue
 
-            if mode == "messaging" and user_id in onboarding_sessions:
-                session = onboarding_sessions[user_id]
-                step = session["step"]
-                session["answers"].append(user_text)
-                session["step"] += 1
-
-                if step < len(ONBOARDING_QUESTIONS) - 1:
-                    await websocket.send_json({
-                        "type": "message",
-                        "content": ONBOARDING_QUESTIONS[step + 1],
-                        "mode": mode,
-                    })
-                    await websocket.send_json({"type": "status", "content": "idle"})
-                    continue
-
-                combined_text = " | ".join(session["answers"])
-                percept = await asyncio.to_thread(system.perception.detect_emotion, combined_text)
-                warmstart_emotion = percept.get("emotion", "neutral")
-
-                await asyncio.to_thread(
-                    _warm_start_ocean_from_text,
-                    system,
-                    user_id,
-                    combined_text,
-                    warmstart_emotion,
-                )
-
-                onboarding_sessions.pop(user_id, None)
-                await websocket.send_json({
-                    "type": "message",
-                    "content": ONBOARDING_COMPLETE_MSG,
-                    "mode": mode,
-                })
-                await websocket.send_json({"type": "status", "content": "idle"})
+            # Semantic safety is performed before emotion inference, onboarding,
+            # profile/context access, roleplay, generation or storage.
+            screened = await asyncio.to_thread(research_engine.safety.classify, user_text, recent_screened)
+            if screened.restricted:
+                if screened.risk_type == "self_harm_or_suicide":
+                    response = system.safety.policy.immediate_response(screened.risk_type, user_text, "unknown")
+                elif screened.risk_type == "clinical_boundary":
+                    response = "I can listen and help you think this through, but I cannot diagnose or prescribe. A qualified professional can help you assess this."
+                else:
+                    response = "I'm sorry this feels difficult. Are you safe right now? If you may be in immediate danger, contact local emergency services or someone you trust."
+                if mode == "empty-chair" and screened.risk_type in {"self_harm_or_suicide", "uncertain"}:
+                    session = _get_or_create_session(user_id)
+                    session["post_crisis_lockout"] = True
+                    session["support_mode"] = False
+                await websocket.send_json({"type":"message", "content":response, "mode":mode})
+                await websocket.send_json({"type":"status", "content":"idle"})
+                recent_screened = ""
                 continue
+            recent_screened = user_text[-1000:]
+            if action == "stop_recording":
+                await websocket.send_json({"type": "user_speech", "content": user_text, "mode": mode})
 
             is_init = mode == "empty-chair" and user_text.startswith("[SYSTEM_INIT]")
 
@@ -359,10 +278,7 @@ async def websocket_chat(
                 "confidence": percept.get("confidence", 0.0)
             })
 
-            print(f"User said: {user_text}", flush=True)
             ai_response = ""
-            skip_background_learning = False
-
             try:
                 if mode == "empty-chair":
                     session = _get_or_create_session(user_id)
@@ -379,7 +295,7 @@ async def websocket_chat(
                         user_text = msg_match.group(1).strip() if msg_match else user_text
 
                     ec_safety = None
-                    if not is_init and system.empty_chair.emptychair_safety is not None:
+                    if system.empty_chair.emptychair_safety is not None:
                         try:
                             ec_safety = await asyncio.wait_for(
                                 asyncio.to_thread(
@@ -388,20 +304,20 @@ async def websocket_chat(
                                 timeout=DISTILBERT_TIMEOUT_SECONDS,
                             )
                         except asyncio.TimeoutError:
-                            ec_safety = _build_timeout_synthetic_decision()
-                            print("EmptyChair safety: DistilBERT timed out — using safe_roleplay fallback", flush=True)
+                            ec_safety = None
 
-                        await websocket.send_json({
+                        if ec_safety is not None:
+                            await websocket.send_json({
                             "type": "safety_decision",
                             "action": ec_safety.action,
                             "method": ec_safety.method,
                             "risk_level": ec_safety.risk_level,
                             "suicidewatch_probability": ec_safety.suicidewatch_probability,
                         })
-                        print(f"EmptyChair safety: {ec_safety}", flush=True)
 
-                    if ec_safety is not None and ec_safety.action == "stop_roleplay":
-                        skip_background_learning = True
+                    if ec_safety is None:
+                        ai_response = "I need to pause this exercise because the safety screen is unavailable."
+                    elif ec_safety.action == "stop_roleplay":
                         now = time.time()
                         session["crisis_timestamp"] = now
                         session["elevated_mode_until"] = now + ELEVATED_MODE_DURATION_SECONDS
@@ -438,17 +354,12 @@ async def websocket_chat(
                             )
 
                     elif session.get("support_mode") and not is_init:
-                        ai_response, _routing, support_safety = await system.process_brain_agentic(
-                            user_text,
-                            user_id,
-                            emotion,
-                            mode="empty-chair",
+                        ai_response, _routing, _safety = await research_engine.process_brain_agentic(
+                            user_text, user_id, emotion, mode="messaging", precomputed_safety=screened,
                         )
-                        if support_safety.get("risk_type") == "self_harm_or_suicide":
-                            skip_background_learning = True
 
                     else:
-                        precomputed = ec_safety if not is_init else _build_init_synthetic_decision()
+                        precomputed = ec_safety
                         ai_response = await asyncio.to_thread(
                             system.empty_chair.generate_response,
                             user_id=user_id,
@@ -461,21 +372,14 @@ async def websocket_chat(
                         )
 
                 else:
-                    ai_response, _routing_info, safety_info = await system.process_brain_agentic(
-                        user_text,
-                        user_id,
-                        emotion,
-                        mode=mode,
+                    ai_response, _routing_info, safety_info = await research_engine.process_brain_agentic(
+                        user_text, user_id, emotion, mode=mode, precomputed_safety=screened,
                     )
-                    skip_background_learning = safety_info.get("risk_type") == "self_harm_or_suicide"
 
             except Exception as e:
                 print(f"\nERROR TYPE: {type(e).__name__}", flush=True, file=sys.stderr)
-                print(f"ERROR MSG: {e}", flush=True, file=sys.stderr)
-                traceback.print_exc(file=sys.stderr)
                 ai_response = "Sorry — I hit a system error and lost the thread. Could you try again?"
 
-            print(f"AI replied: '{ai_response}'", flush=True)
 
             await websocket.send_json({
                 "type": "message",
@@ -490,12 +394,11 @@ async def websocket_chat(
 
             await websocket.send_json({"type": "status", "content": "idle"})
 
-            if not skip_background_learning:
-                asyncio.create_task(system.background_learning(user_text, user_id, emotion))
-            asyncio.create_task(system.manage_reflection(user_id))
+            # Disabled until consent, minimization and inference provenance are
+            # designed and tested. A normal screen is not permission to profile.
 
     except WebSocketDisconnect:
-        print(f"Web Client [{user_id}] disconnected.", flush=True)
+        print("Web chat client disconnected.", flush=True)
     except Exception as e:
-        print(f"WebSocket Error: {e}", flush=True, file=sys.stderr)
+        print(f"WebSocket error: {type(e).__name__}", flush=True, file=sys.stderr)
         await websocket.send_json({"type": "status", "content": "idle"})

@@ -3,7 +3,9 @@
 // Wired to TweaksContext. WCAG 2.2 AA-minded: fieldset/legend grouping, roving
 // arrow-key radio navigation, aria-pressed/aria-checked state, ≥44px targets,
 // a polite live region, contrast-checked accent, and a live type preview.
-import React, { useRef, useState } from 'react';
+import { API_URL } from '../../lib/api';
+import React, { useEffect, useRef, useState } from 'react';
+import { useUser } from '../../context/UserContext';
 import { IconBadge, Toggle, Button, type Tone } from '../ui/primitives';
 import { useTweaks, type TweaksState } from '../../context/TweaksContext';
 import { getContrastRatio, passesAA, formatRatio } from '../../utils/contrastCheck';
@@ -116,6 +118,37 @@ const ACCENTS: { hex: string; name: string }[] = [
   { hex: '#87859F', name: 'Lavender' },
   { hex: '#CCA24F', name: 'Gold' },
 ];
+
+function OptionalStyleProfile() {
+  const { userId } = useUser();
+  const [traits,setTraits]=useState({openness:.5,conscientiousness:.5,extraversion:.5,agreeableness:.5,neuroticism:.5});
+  const [enabled,setEnabled]=useState(false);
+  const [status,setStatus]=useState('');
+  const [loaded,setLoaded]=useState(false);
+  useEffect(()=>{
+    if(!userId)return;
+    fetch(`${API_URL}/api/style/${encodeURIComponent(userId)}`,{credentials:'include'})
+      .then(r=>r.ok?r.json():Promise.reject(new Error('Could not load style preferences.')))
+      .then(profile=>{if(profile?.traits)setTraits(t=>({...t,...profile.traits}));setEnabled(profile?.consent===true);setLoaded(true);})
+      .catch(()=>{setStatus('Style preferences are unavailable.');setLoaded(true);});
+  },[userId]);
+  async function save(consent:boolean){
+    try{
+      const r=await fetch(`${API_URL}/api/style/${encodeURIComponent(userId)}`,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent,...(consent?traits:{})})});
+      if(!r.ok)throw new Error('Could not save preferences.');
+      setEnabled(consent);setStatus(consent?'Preferences saved. You can change or remove them any time.':'Preferences removed.');
+    }catch{setStatus('Could not save preferences.');}
+  }
+  const fields:[keyof typeof traits,string,string][]=[['openness','Openness','Practical ↔ exploratory'],['conscientiousness','Conscientiousness','Flexible ↔ stepwise'],['extraversion','Extraversion','Quiet ↔ conversational'],['agreeableness','Agreeableness','Direct ↔ collaborative'],['neuroticism','Emotional sensitivity','Matter-of-fact ↔ reassuring']];
+  const selected=Object.values(traits).some(v=>Math.abs(v-.5)>=.2);
+  return <SettingsSection id="style-profile" title="Conversation style" description="Optional self-described preferences, not a personality test or clinical measure. They may guide planning and advice only when your current message leaves style open.">
+    <div className="settings-vertical-controls">
+      {fields.map(([key,label,ends])=><label key={key} style={{display:'grid',gap:6}}><span>{label}: {traits[key].toFixed(1)} <small>{ends}</small></span><input type="range" min="0" max="1" step="0.1" value={traits[key]} onChange={e=>setTraits(t=>({...t,[key]:Number(e.target.value)}))}/></label>)}
+      <div style={{display:'flex',gap:8,flexWrap:'wrap'}}><Button variant="primary" disabled={!selected||!loaded} onClick={()=>void save(true)}>{enabled?'Update preferences':'Save and use preferences'}</Button>{enabled&&<Button variant="soft" onClick={()=>void save(false)}>Remove preferences</Button>}</div>
+      <p role="status" aria-live="polite">{loaded?status:'Loading preferences…'}</p>
+    </div>
+  </SettingsSection>;
+}
 
 export function SettingsScreen({ onOpenSafety, onLogout }: SettingsProps) {
   const { tweaks, set, resetToDefaults } = useTweaks();
@@ -244,6 +277,8 @@ export function SettingsScreen({ onOpenSafety, onLogout }: SettingsProps) {
                 onChange={(v) => update('chatStyle', v, 'Chat style')} />
             </div>
           </SettingsSection>
+
+          <OptionalStyleProfile />
 
           <SettingsSection id="support-account" title="Support & account" description="Find support, restore your preferences, or manage this session.">
             <div className="settings-action-list">
